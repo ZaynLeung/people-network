@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "material": {
+    "title": "三体人物关系演示数据",
+    "source": "examples/three_body_story.md",
+    "content": "叶文洁是红岸基地的天体物理学家，也是杨冬的母亲。杨冬因物理学不存在而自杀，她的未婚夫是理论物理学家丁仪。纳米材料学家汪淼被卷入三体危机，老刑警史强负责保护他，史强的上级是作战中心的常伟思将军。叶文洁向汪淼讲述了红岸往事，也向社会学教授罗辑揭示过宇宙社会学的两条公理。科学边界的申玉菲邀请汪淼加入，她与同为科学边界成员的潘寒立场对立。伊文斯追随叶文洁的理念建立 ETO，担任降临派领袖，领导潘寒。常伟思主持对叶文洁的调查，并指挥对 ETO 的围剿；史强参与了打击 ETO 的古筝行动。太空军军官章北海是常伟思的部下。罗辑与希恩斯同为面壁者。行星防御理事会战略情报局局长维德推动阶梯计划，利用程心大学同学云天明的大脑；云天明暗恋程心，并送给她一颗星星。维德与程心在执剑人问题上是对手，程心最终接替罗辑成为第二任执剑人。"
+  },
+  "persons": [
+    {
+      "name": "叶文洁",
+      "aliases": ["叶教授", "叶老师"],
+      "gender": "女",
+      "avatar": "",
+      "tags": ["天体物理学家", "红岸基地", "ETO"],
+      "notes": "红岸基地研究员，向宇宙发出第一条信息；ETO 精神领袖。"
+    },
+    {
+      "name": "杨冬",
+      "aliases": [],
+      "gender": "女",
+      "avatar": "",
+      "tags": ["理论物理学家"],
+      "notes": "叶文洁之女，因物理学不存在而自杀。"
+    },
+    {
+      "name": "汪淼",
+      "aliases": ["汪教授"],
+      "gender": "男",
+      "avatar": "",
+      "tags": ["纳米材料学家", "科学边界"],
+      "notes": "纳米材料专家，被卷入三体危机。"
+    },
+    {
+      "name": "史强",
+      "aliases": ["大史"],
+      "gender": "男",
+      "avatar": "",
+      "tags": ["警察", "反恐"],
+      "notes": "经验丰富的老刑警，汪淼与罗辑的保护者。"
+    },
+    {
+      "name": "常伟思",
+      "aliases": ["常将军"],
+      "gender": "男",
+      "avatar": "",
+      "tags": ["陆军少将", "作战中心"],
+      "notes": "作战中心指挥官。"
+    },
+    {
+      "name": "丁仪",
+      "aliases": ["丁教授"],
+      "gender": "男",
+      "avatar": "",
+      "tags": ["理论物理学家"],
+      "notes": "杨冬的未婚夫，球状闪电研究者。"
+    },
+    {
+      "name": "申玉菲",
+      "aliases": [],
+      "gender": "女",
+      "avatar": "",
+      "tags": ["科学边界"],
+      "notes": "科学边界成员。"
+    },
+    {
+      "name": "潘寒",
+      "aliases": [],
+      "gender": "男",
+      "avatar": "",
+      "tags": ["科学边界", "环保主义者"],
+      "notes": "科学边界成员，极端环保主义者。"
+    },
+    {
+      "name": "伊文斯",
+      "aliases": ["麦克·伊文斯"],
+      "gender": "男",
+      "avatar": "",
+      "tags": ["ETO", "降临派"],
+      "notes": "ETO 降临派领袖，审判日号船主。"
+    },
+    {
+      "name": "罗辑",
+      "aliases": ["罗教授"],
+      "gender": "男",
+      "avatar": "",
+      "tags": ["面壁者", "社会学家"],
+      "notes": "面壁计划执行者，首任执剑人。"
+    },
+    {
+      "name": "章北海",
+      "aliases": [],
+      "gender": "男",
+      "avatar": "",
+      "tags": ["太空军"],
+      "notes": "太空军军官，自然选择号执行舰长。"
+    },
+    {
+      "name": "希恩斯",
+      "aliases": ["比尔·希恩斯"],
+      "gender": "男",
+      "avatar": "",
+      "tags": ["面壁者", "脑科学家"],
+      "notes": "面壁者，思想钢印发明者。"
+    },
+    {
+      "name": "程心",
+      "aliases": [],
+      "gender": "女",
+      "avatar": "",
+      "tags": ["执剑人", "星环城"],
+      "notes": "第二任执剑人，星环公司总裁。"
+    },
+    {
+      "name": "云天明",
+      "aliases": [],
+      "gender": "男",
+      "avatar": "",
+      "tags": ["阶梯计划"],
+      "notes": "程心大学同学，大脑被送入太空。"
+    },
+    {
+      "name": "维德",
+      "aliases": ["托马斯·维德"],
+      "gender": "男",
+      "avatar": "",
+      "tags": ["PIA", "情报局长"],
+      "notes": "行星防御理事会战略情报局局长。"
+    }
+  ],
+  "relations": [
+    {"source": "叶文洁", "target": "杨冬", "relation": "母亲", "category": "亲属", "confidence": 0.95, "evidence": "叶文洁是杨冬的母亲。"},
+    {"source": "叶文洁", "target": "汪淼", "relation": "引导", "category": "其他", "confidence": 0.8, "evidence": "叶文洁向汪淼讲述红岸往事，引导他理解三体危机。"},
+    {"source": "常伟思", "target": "叶文洁", "relation": "调查", "category": "敌对", "confidence": 0.8, "evidence": "常伟思主持对叶文洁的调查。"},
+    {"source": "史强", "target": "汪淼", "relation": "保护", "category": "合作", "confidence": 0.9, "evidence": "史强负责保护汪淼。"},
+    {"source": "常伟思", "target": "史强", "relation": "上级", "category": "同事", "confidence": 0.9, "evidence": "常伟思是史强的上级。"},
+    {"source": "汪淼", "target": "丁仪", "relation": "朋友", "category": "朋友", "confidence": 0.85, "evidence": "汪淼与丁仪是朋友。"},
+    {"source": "丁仪", "target": "杨冬", "relation": "未婚夫", "category": "恋人", "confidence": 0.9, "evidence": "丁仪是杨冬的未婚夫。"},
+    {"source": "申玉菲", "target": "汪淼", "relation": "邀请", "category": "合作", "confidence": 0.8, "evidence": "申玉菲邀请汪淼加入科学边界。"},
+    {"source": "申玉菲", "target": "潘寒", "relation": "同事", "category": "同事", "confidence": 0.7, "evidence": "申玉菲与潘寒同为科学边界成员。"},
+    {"source": "潘寒", "target": "申玉菲", "relation": "敌对", "category": "敌对", "confidence": 0.6, "evidence": "潘寒与申玉菲立场对立。"},
+    {"source": "伊文斯", "target": "叶文洁", "relation": "追随", "category": "合作", "confidence": 0.85, "evidence": "伊文斯追随叶文洁的理念建立 ETO。"},
+    {"source": "伊文斯", "target": "潘寒", "relation": "领导", "category": "同事", "confidence": 0.7, "evidence": "伊文斯领导 ETO 降临派。"},
+    {"source": "叶文洁", "target": "罗辑", "relation": "启示", "category": "其他", "confidence": 0.8, "evidence": "叶文洁向罗辑揭示宇宙社会学的两条公理。"},
+    {"source": "史强", "target": "罗辑", "relation": "保护", "category": "合作", "confidence": 0.9, "evidence": "史强担任罗辑的保镖。"},
+    {"source": "章北海", "target": "常伟思", "relation": "部下", "category": "同事", "confidence": 0.85, "evidence": "章北海是常伟思的部下。"},
+    {"source": "罗辑", "target": "希恩斯", "relation": "同事", "category": "同事", "confidence": 0.7, "evidence": "罗辑与希恩斯同为面壁者。"},
+    {"source": "维德", "target": "程心", "relation": "对手", "category": "敌对", "confidence": 0.85, "evidence": "维德与程心在执剑人问题上是对手。"},
+    {"source": "维德", "target": "云天明", "relation": "利用", "category": "合作", "confidence": 0.8, "evidence": "维德推动阶梯计划，利用云天明的大脑。"},
+    {"source": "程心", "target": "云天明", "relation": "同学", "category": "朋友", "confidence": 0.85, "evidence": "程心与云天明是大学同学。"},
+    {"source": "云天明", "target": "程心", "relation": "暗恋", "category": "恋人", "confidence": 0.75, "evidence": "云天明暗恋程心，并送她一颗星星。"},
+    {"source": "程心", "target": "罗辑", "relation": "继任", "category": "其他", "confidence": 0.8, "evidence": "程心接替罗辑成为执剑人。"},
+    {"source": "史强", "target": "伊文斯", "relation": "打击", "category": "敌对", "confidence": 0.85, "evidence": "史强参与古筝行动打击 ETO。"},
+    {"source": "常伟思", "target": "伊文斯", "relation": "围剿", "category": "敌对", "confidence": 0.8, "evidence": "常伟思指挥对 ETO 的围剿。"},
+    {"source": "叶文洁", "target": "申玉菲", "relation": "统帅", "category": "同事", "confidence": 0.7, "evidence": "叶文洁是 ETO 统帅，申玉菲是其成员。"}
+  ]
+}

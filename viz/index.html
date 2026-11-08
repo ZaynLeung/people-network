@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="people_network render">
+  <title>__TITLE__</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="toolbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">人</span>
+        <div class="brand-text">
+          <h1 id="page-title">人际网</h1>
+          <p class="brand-sub">People Network</p>
+        </div>
+      </div>
+      <div class="tools">
+        <label class="search" id="search-wrap" for="search">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <path d="M15.5 15.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <input id="search" type="search" autocomplete="off" spellcheck="false"
+                 placeholder="搜索姓名 / 标签" aria-label="搜索人物">
+          <span id="search-count" class="search-count" aria-live="polite"></span>
+        </label>
+        <button id="reset" class="btn" type="button" title="重新适配视图（也可双击空白处）">重置视图</button>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <svg id="graph" class="graph" role="img" aria-label="人物关系网络图"></svg>
+
+      <div class="stat" id="stat" hidden></div>
+      <div class="legend" id="legend" aria-label="关系类别图例" hidden></div>
+
+      <aside class="detail" id="detail" aria-label="详情面板" hidden>
+        <button class="detail-close" id="detail-close" type="button" aria-label="关闭详情">×</button>
+        <div class="detail-body" id="detail-body"></div>
+      </aside>
+
+      <div class="empty" id="empty" hidden>
+        <div class="empty-card">
+          <h2>数据库里还没有人物</h2>
+          <p>先运行 ingest 导入人物关系，再重新渲染或刷新本页：</p>
+          <code>.venv\Scripts\python.exe -m people_network ingest --input examples\three_body_network.json</code>
+          <p class="empty-tip">如果你看到的是模板占位符，请用 <code>python -m people_network render</code> 生成 web/index.html。</p>
+        </div>
+      </div>
+
+      <p class="hint" id="hint">滚轮缩放 · 拖拽平移 · 拖动节点 · 双击空白复位</p>
+    </main>
+  </div>
+
+  <!-- 数据已内联，file:// 直接打开也能看；不依赖 fetch -->
+  <script id="network-data" type="application/json">__DATA_JSON__</script>
+  <script src="./vendor/d3.v7.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
