@@ -3,11 +3,16 @@
 __pycache__/
 *.py[cod]
 
-# 运行时数据（数据库不入库，示例数据在 examples/）
-data/*.db
-data/*.db-wal
-data/*.db-shm
+# 网络主体数据库（运行时数据，不入库）
+web-databases/*.db
+web-databases/*.db-wal
+web-databases/*.db-shm
 
-# 可视化构建产物（由 python -m people_network render 生成）
+# 可视化站点产物（由 python -m people_network render 生成）
 web/
-reports/
+
+# AI/验收中间产物（可随时清空）
+artifacts/
+
+# 临时文件
+.tmp/

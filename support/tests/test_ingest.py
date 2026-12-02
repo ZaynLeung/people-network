@@ -22,7 +22,7 @@ class LoadExtractionTests(TempDBTestCase):
         self.assertEqual(len(data["relations"]), 24)
 
     def test_loads_relative_path_against_project_root(self) -> None:
-        data = ingest.load_extraction("examples/three_body_network.json")
+        data = ingest.load_extraction("support/examples/three_body_network.json")
         self.assertEqual(len(data["persons"]), 15)
 
     def test_missing_file_raises_extraction_error(self) -> None:

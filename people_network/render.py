@@ -1,12 +1,12 @@
 """把数据库导出结果渲染成静态可视化站点（默认 ``web/``）。
 
-契约：``docs/contracts/viz.md``、``docs/contracts/cli.md`` §3。
+契约：``support/docs/contracts/viz.md``、``support/docs/contracts/cli.md`` §3。
 
 ``render_site`` 做四件事：
 1. 用 ``export.build_chart_data(conn)`` 取可视化数据（data-model.md §6）；
 2. 把项目内的本地头像复制到 ``<out_dir>/img/`` 并把 ``node["avatar"]`` 重写为
    ``img/<basename>``（http(s)/data URL 原样保留，找不到文件则留空由前端首字兜底）；
-3. 用 ``viz/`` 下的模板/样式/脚本生成站点，数据**内联**进 index.html（``<`` 转义为
+3. 用包内 ``viz/``（``people_network/viz/``）的模板/样式/脚本生成站点，数据**内联**进 index.html（``<`` 转义为
    ``\\u003c``），因此 ``file://`` 直接打开即可，不依赖 fetch；
 4. 返回契约要求的字段，供 CLI 输出 JSON。
 
@@ -23,7 +23,7 @@ from urllib.parse import quote
 
 from . import export
 
-#: 模板占位符（viz/index.html）
+#: 模板占位符（people_network/viz/index.html）
 TITLE_PLACEHOLDER = "__TITLE__"
 DATA_PLACEHOLDER = "__DATA_JSON__"
 #: render --title 的默认值
@@ -136,14 +136,14 @@ def render_site(conn, project_root: Path, out_dir: Path, title: str = DEFAULT_TI
     out = out.resolve()
     out.mkdir(parents=True, exist_ok=True)
 
-    viz_dir = project_root / "viz"
+    viz_dir = Path(__file__).resolve().parent / "viz"
     template_path = viz_dir / "index.html"
     if not template_path.is_file():
         raise FileNotFoundError(f"缺少可视化模板：{template_path}")
     template = template_path.read_text(encoding="utf-8")
     if TITLE_PLACEHOLDER not in template or DATA_PLACEHOLDER not in template:
         raise ValueError(
-            f"viz/index.html 必须同时包含 {TITLE_PLACEHOLDER} 与 {DATA_PLACEHOLDER} 占位符"
+            f"people_network/viz/index.html 必须同时包含 {TITLE_PLACEHOLDER} 与 {DATA_PLACEHOLDER} 占位符"
         )
 
     # 1) 取数（data-model.md §6 格式）

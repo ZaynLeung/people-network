@@ -1,9 +1,9 @@
 """SQLite 访问层。
 
-契约见 docs/contracts/cli.md §3 与 docs/contracts/data-model.md：
+契约见 support/docs/contracts/cli.md §3 与 support/docs/contracts/data-model.md：
 连接/初始化、姓名归一化、人物与关系去重写入、统计、搜索、最短关系路径。
 
-本模块只依赖标准库，DDL 唯一来源是 data/schema.sql。
+本模块只依赖标准库，DDL 唯一来源是 support/schema.sql。
 """
 
 from __future__ import annotations
@@ -17,8 +17,8 @@ from pathlib import Path
 from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_DB = PROJECT_ROOT / "data" / "people_network.db"
-SCHEMA_PATH = PROJECT_ROOT / "data" / "schema.sql"
+DEFAULT_DB = PROJECT_ROOT / "web-databases" / "people_network.db"
+SCHEMA_PATH = PROJECT_ROOT / "support" / "schema.sql"
 
 UNKNOWN_CATEGORY = "其他"
 GENDERS = ("男", "女", "其他")
@@ -141,7 +141,7 @@ _DROP_ORDER = ("relations", "person_aliases", "persons", "materials", "meta")
 
 
 def init_db(conn: sqlite3.Connection, *, force: bool = False) -> bool:
-    """执行 data/schema.sql 建表；返回是否新建（force 重建也算新建）。
+    """执行 support/schema.sql 建表；返回是否新建（force 重建也算新建）。
 
     同时负责旧库迁移：``person_aliases`` 缺 ``display`` 列时补列并回填
     （data-model.md §3 别名展示保真）。迁移幂等，可对旧 schema 原地升级。

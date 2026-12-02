@@ -2,7 +2,7 @@
   "version": 1,
   "material": {
     "title": "三体人物关系抽取示例（片段）",
-    "source": "examples/three_body_story.md",
+    "source": "support/examples/three_body_story.md",
     "content": "叶文洁是红岸基地的天体物理学家，也是杨冬的母亲。杨冬因物理学不存在而自杀，她的未婚夫是理论物理学家丁仪。纳米材料学家汪淼被卷入三体危机，老刑警史强负责保护他。叶文洁向汪淼讲述了红岸往事。"
   },
   "persons": [

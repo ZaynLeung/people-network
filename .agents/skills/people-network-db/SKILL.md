@@ -6,13 +6,13 @@ whenToUse: 用于数据库读写、查询与排错。从自然语言资料生成
 
 # 人际网数据库操作
 
-CLI 契约以 `docs/contracts/cli.md` 为准；本 skill 给可直接复制的命令、输出解读与排错。
+CLI 契约以 `support/docs/contracts/cli.md` 为准；本 skill 给可直接复制的命令、输出解读与排错。
 
 ## 前置
 
 - 项目根目录 = 本 skill 目录的 `../../..`。**所有命令先在项目根执行**，否则 `No module named people_network`。
 - 解释器：Windows `.venv\Scripts\python.exe`；POSIX `.venv/bin/python`。以 `-m people_network` 运行，无需安装。
-- 数据库默认 `data/people_network.db`，相对路径按项目根解析；`--db` 可指定其他路径（绝对路径原样使用）。
+- 数据库默认 `web-databases/people_network.db`，相对路径按项目根解析；`--db` 可指定其他路径（绝对路径原样使用）。
 - stdout 是**单个 UTF-8 JSON 对象**（`ensure_ascii=False`、`indent=2`），调试信息在 stderr。解析 stdout，不要把 stderr 混进 JSON。
 - 退出码：`0` 成功；`2` 输入/校验错误（JSON `ok=false` + `errors`，不写库）；`1` 运行时异常。
 
@@ -50,7 +50,7 @@ CLI 契约以 `docs/contracts/cli.md` 为准；本 skill 给可直接复制的�
 ## 幂等与去重
 
 - 同一份 JSON 重复 `ingest` 是安全的：人物按归一化 `name`/`alias` 复用（`persons_merged`），关系按 `(source, target, relation)` 跳过（`relations_skipped`），不会重复插入。
-- 重复关系会取较大 `confidence`、追加 `evidence`，不新增行（`docs/contracts/data-model.md` §4）。
+- 重复关系会取较大 `confidence`、追加 `evidence`，不新增行（`support/docs/contracts/data-model.md` §4）。
 - 别名已被别人占用时不覆盖，记 `W002`；要改归属先人工确认，不要靠反复 ingest。
 - 修好资料后重跑同一文件即可；不要手工删库。确实要重建时先备份（见 `references/db-workflows.md`）。
 

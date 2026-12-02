@@ -4,7 +4,7 @@
 
 ## A. 确认门禁检查（每次接到任务先过）
 
-- [ ] 已做只读探索并读了 `docs/contracts/` 下相关契约。
+- [ ] 已做只读探索并读了 `support/docs/contracts/` 下相关契约。
 - [ ] 已输出《执行计划确认单》，七项字段完整。
 - [ ] 用户已明确确认（不是沉默、不是只问细节）。
 - [ ] 确认前没有 spawn teammate、没有派发 shared task、没有写文件、没有改库。
@@ -22,9 +22,9 @@
 ## C. 派发前检查
 
 - [ ] 每个任务只有一个可认领 owner；任务描述含输入、输出、验收命令。
-- [ ] `write_scopes` 来自 `docs/contracts/ownership.md`，写到目录/文件级且两两不重叠。
+- [ ] `write_scopes` 来自 `support/docs/contracts/ownership.md`，写到目录/文件级且两两不重叠。
 - [ ] 依赖用 `blocked_by` 表达（如入库依赖抽取完成），不靠消息里口头约定。
-- [ ] 需要共享的契约文件（`docs/contracts/**`）只读；要改先由 Lead 改并在确认单里说明。
+- [ ] 需要共享的契约文件（`support/docs/contracts/**`）只读；要改先由 Lead 改并在确认单里说明。
 - [ ] 数据库写操作串行；预览端口不重复（如 8765 / 8766）。
 - [ ] teammate 的产出目录在任务里写死，避免都写 `out/` 或 `web/`。
 
@@ -33,7 +33,7 @@
 - [ ] 收齐所有 teammate 的汇报：改动路径、执行命令、输出摘要。
 - [ ] 逐一看 diff，确认没有越界写入、没有调试残留、没有 `git commit`。
 - [ ] 亲自跑端到端验证（见 SKILL.md「验证」节），不以 teammate 的"已通过"替代。
-- [ ] 契约对照：产出与 `docs/contracts/` 一致；有出入时以契约为准并在汇报里指出。
+- [ ] 契约对照：产出与 `support/docs/contracts/` 一致；有出入时以契约为准并在汇报里指出。
 - [ ] 汇报用户：产物路径 + 验证命令与结果 + 遗留问题 + 建议下一步。
 - [ ] 收尾后把 shared task 置 `complete`，失败任务先回滚再说明。
 
@@ -45,5 +45,5 @@
 | 两个任务冲突 | 停两者 → 重新切分写作用域 → 重发任务，不手工合并 |
 | 验证失败 | 保留失败输出 → 定位是代码/数据/契约问题 → 最小修复后全量重跑 |
 | teammate 卡住/超时 | 先 `list_agents` 确认状态 → `send_message` 问进度或 `interrupt_agent` → 必要时 Lead 接管 |
-| 数据库被写坏 | 停写 → 用备份恢复 `data/people_network.db` → 重新 ingest → 重跑验证 |
+| 数据库被写坏 | 停写 → 用备份恢复 `web-databases/people_network.db` → 重新 ingest → 重跑验证 |
 | 确认单与实施不一致 | 停下来更新确认单并重新确认，不要自行扩大范围 |

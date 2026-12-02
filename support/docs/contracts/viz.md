@@ -5,17 +5,17 @@
 源码（提交到仓库，`people-network-viz` skill 的修改对象）：
 
 ```text
-viz/
+people_network/viz/
 ├── index.html          # 模板，含 __TITLE__ 与 __DATA_JSON__ 两个占位符
 ├── style.css
 ├── app.js              # D3 v7 力导向图，顶部 CONFIG 为可调参数
 └── vendor/d3.v7.min.js # 已 vendored，离线可用
 ```
 
-构建产物（`render` 生成，`web/` 已被 .gitignore 忽略）：
+构建产物（`render` 生成，`web/<主题>/` 已被 .gitignore 忽略；默认图为 `web/people-network/`）：
 
 ```text
-web/
+web/<主题>/
 ├── index.html    # 数据已内联，file:// 可直接打开
 ├── data.json     # 同一份数据，便于调试/被其他页面复用
 ├── style.css
@@ -26,7 +26,7 @@ web/
 
 ## 2. 模板占位符
 
-`viz/index.html` 必须包含：
+`people_network/viz/index.html` 必须包含：
 
 ```html
 <title>__TITLE__</title>
@@ -54,7 +54,7 @@ web/
 
 ## 4. `CONFIG` 约定
 
-`viz/app.js` 顶部导出一个可读的配置对象，方便 `people-network-viz` skill 按用户要求改样式：
+`people_network/viz/app.js` 顶部导出一个可读的配置对象，方便 `people-network-viz` skill 按用户要求改样式：
 
 ```js
 const CONFIG = {
@@ -72,16 +72,16 @@ const CONFIG = {
 };
 ```
 
-> 键集合是契约；具体数值允许调参（以上为当前实现值，`viz/app.js` 为唯一事实来源）。
+> 键集合是契约；具体数值允许调参（以上为当前实现值，`people_network/viz/app.js` 为唯一事实来源）。
 
 ## 5. 本地查看
 
-- 直接打开 `web/index.html`（`file://`，数据已内联）。
+- 直接打开 `web/people-network/index.html`（`file://`，数据已内联）。
 - 或 `.venv\Scripts\python.exe -m people_network serve --port 8765`，访问 `http://127.0.0.1:8765/`。
 - `render`/`serve` 的 JSON 输出里带 `file_url`，可直接交给用户点击。
 
 ## 6. 语法/产物校验
 
-- `node --check viz/app.js`（D3 作为运行时全局，语法检查不执行代码）。
-- 渲染后检查：`web/index.html` 存在且含内联数据；`web/data.json` 可被 `json.load`；节点/连线数与 `stats` 一致。
+- `node --check people_network/viz/app.js`（D3 作为运行时全局，语法检查不执行代码）。
+- 渲染后检查：`web/people-network/index.html` 存在且含内联数据；`web/people-network/data.json` 可被 `json.load`；节点/连线数与 `stats` 一致。
 - 用 `python -m http.server` 之外的本地服务时，确保只监听 `127.0.0.1`。

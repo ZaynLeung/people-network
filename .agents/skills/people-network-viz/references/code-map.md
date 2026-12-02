@@ -1,31 +1,31 @@
 # viz 代码地图
 
-配合 `people-network-viz` 的 SKILL.md 使用。契约见 `docs/contracts/viz.md`；本文件帮你在 `viz/` 里"改哪里"。
+配合 `people-network-viz` 的 SKILL.md 使用。契约见 `support/docs/contracts/viz.md`；本文件帮你在 `people_network/viz/` 里"改哪里"。
 
-> `viz/app.js` 由实现方持续演进。下面的职责划分来自契约；动手前先用 grep 确认实际符号名，找不到时按"定位提示"搜同类写法，不要凭文件名猜。
+> `people_network/viz/app.js` 由实现方持续演进。下面的职责划分来自契约；动手前先用 grep 确认实际符号名，找不到时按"定位提示"搜同类写法，不要凭文件名猜。
 
 ## 1. 文件职责
 
 | 文件 | 职责 | 可改 |
 | --- | --- | --- |
-| `viz/index.html` | 模板骨架；含 `__TITLE__` 与 `<script id="network-data" type="application/json">__DATA_JSON__</script>` 两个占位符；引 style.css / app.js / vendor/d3 | 改结构、加工具栏 DOM |
-| `viz/style.css` | 页面布局、SVG 元素样式、工具栏/浮层/图例外观 | 改视觉样式 |
-| `viz/app.js` | 顶部 `CONFIG`；数据读取；力导向仿真；节点/连线渲染；缩放拖拽；高亮；tooltip；搜索；图例；空库提示 | 改行为与参数 |
-| `viz/vendor/d3.v7.min.js` | 本地 vendored D3 v7 | 只读，不升级不改 |
+| `people_network/viz/index.html` | 模板骨架；含 `__TITLE__` 与 `<script id="network-data" type="application/json">__DATA_JSON__</script>` 两个占位符；引 style.css / app.js / vendor/d3 | 改结构、加工具栏 DOM |
+| `people_network/viz/style.css` | 页面布局、SVG 元素样式、工具栏/浮层/图例外观 | 改视觉样式 |
+| `people_network/viz/app.js` | 顶部 `CONFIG`；数据读取；力导向仿真；节点/连线渲染；缩放拖拽；高亮；tooltip；搜索；图例；空库提示 | 改行为与参数 |
+| `people_network/viz/vendor/d3.v7.min.js` | 本地 vendored D3 v7 | 只读，不升级不改 |
 
-`web/` 全是 `render` 产物：`index.html`（数据已内联）、`data.json`、`style.css`、`app.js`、`vendor/`、`img/`。**改 `web/` 下的文件会被下次 render 覆盖**，一律改 `viz/`。
+`web/<主题>/` 全是 `render` 产物：`index.html`（数据已内联）、`data.json`、`style.css`、`app.js`、`vendor/`、`img/`。**改 `web/<主题>/` 下的文件会被下次 render 覆盖**，一律改 `people_network/viz/`。
 
 ## 2. 数据流
 
 ```text
 SQLite → people_network/export.py::build_chart_data → {"nodes":[...],"links":[...]}
-       → people_network/render.py::render_site 读 viz/ 模板，替换占位符
-       → web/index.html（内联 JSON）+ data.json
-       → viz/app.js 用 JSON.parse(document.getElementById('network-data').textContent) 渲染
+       → people_network/render.py::render_site 读 people_network/viz/ 模板，替换占位符
+       → web/people-network/index.html（内联 JSON）+ data.json
+       → people_network/viz/app.js 用 JSON.parse(document.getElementById('network-data').textContent) 渲染
 ```
 
-- 导出格式见 `docs/contracts/data-model.md` §6：`nodes[]`（id/role_id/name/avatar/group/tags）、`links[]`（source/target 是**数组下标**、relation/category/color/confidence）。
-- `avatar` 本地路径由 render 复制到 `web/img/` 并重写为 `img/<basename>`；http(s) 原样保留。
+- 导出格式见 `support/docs/contracts/data-model.md` §6：`nodes[]`（id/role_id/name/avatar/group/tags）、`links[]`（source/target 是**数组下标**、relation/category/color/confidence）。
+- `avatar` 本地路径由 render 复制到 `web/<主题>/img/` 并重写为 `img/<basename>`；http(s) 原样保留。
 - 因为数据内联，`file://` 直接打开也能看；不要改成 fetch 或 ES module。
 
 ## 3. CONFIG 键（契约值，实际以 app.js 为准）
@@ -44,7 +44,7 @@ SQLite → people_network/export.py::build_chart_data → {"nodes":[...],"links"
 | `showSearch` | true | 是否显示搜索框 |
 | `palette` | category→hex | 图例与连线配色 |
 
-定位命令：`grep -n "const CONFIG" viz/app.js`（PowerShell：`Select-String -Path viz\app.js -Pattern "CONFIG"`）。
+定位命令：`grep -n "const CONFIG" people_network/viz/app.js`（PowerShell：`Select-String -Path people_network\viz\app.js -Pattern "CONFIG"`）。
 
 ## 4. 功能 → 定位提示
 
@@ -73,6 +73,6 @@ SQLite → people_network/export.py::build_chart_data → {"nodes":[...],"links"
 
 ## 6. 改之前/之后
 
-- 改前：`git diff --stat viz/` 记下基线；需要回滚时 `git checkout -- viz/<file>`（只回退 viz 文件）。
-- 改后：`node --check viz\app.js` → `render` → 检查 `web/index.html` 的 `network-data` 与 `web/data.json` → 打开 `file_url` 目测。
-- 若实现方仍在改 `viz/app.js`：先读最新内容再改，避免基于旧版本覆盖别人的改动（文件被更新时重新读）。
+- 改前：`git diff --stat people_network/viz/` 记下基线；需要回滚时 `git checkout -- people_network/viz/<file>`（只回退 viz 文件）。
+- 改后：`node --check people_network\viz\app.js` → `render` → 检查 `web/people-network/index.html` 的 `network-data` 与 `web/people-network/data.json` → 打开 `file_url` 目测。
+- 若实现方仍在改 `people_network/viz/app.js`：先读最新内容再改，避免基于旧版本覆盖别人的改动（文件被更新时重新读）。

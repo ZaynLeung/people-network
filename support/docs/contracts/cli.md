@@ -2,13 +2,13 @@
 
 ## 0. 运行约定
 
-- 项目根目录：`E:\code\people-network`（skill 目录往上三层：`.agents/skills/<skill>/../../..`）。
+- 项目根目录：即仓库根（skill 目录往上三层：`.agents/skills/<skill>/../../..`）。
 - 解释器：项目根目录下 `.venv` 里的 Python（Windows：`.venv\Scripts\python.exe`；POSIX：`.venv/bin/python`）。
 - 所有业务代码仅用 Python 标准库；不 `pip install` 任何运行时依赖。
 - 所有命令在**项目根目录**执行：`cd <项目根>` 后运行 `.venv\Scripts\python.exe -m people_network ...`。
 - 输出：stdout 打印**单个 UTF-8 JSON 对象**（`ensure_ascii=False`, `indent=2`）；调试信息走 stderr。
 - 退出码：`0` 成功；`2` 输入/校验错误（JSON 含 `"ok": false` 与 `"errors"`）；`1` 运行时异常。
-- `--db` 缺省 `data/people_network.db`；相对路径按**项目根目录**解析，绝对路径原样使用。
+- `--db` 缺省 `web-databases/people_network.db`；相对路径按**项目根目录**解析，绝对路径原样使用。
 
 ## 1. 子命令
 
@@ -18,7 +18,7 @@
 | `ingest` | 把抽取 JSON 入库（校验→去重→写库） | `--input FILE`、`--db`、`--dry-run`、`--fuzzy` | 见 §2.1 |
 | `validate` | 只校验不写库 | `--input FILE`、`--db`、`--fuzzy` | `{"ok":true,"errors":[],"warnings":[],"counts":{"persons":N,"relations":N}}` |
 | `export` | 导出可视化 JSON | `--out FILE`、`--db` | `{"ok":true,"out":...,"nodes":N,"links":N}` |
-| `render` | 从库生成静态可视化站点 | `--db`、`--out-dir`（默认 `web`）、`--title` | `{"ok":true,"out_dir":...,"index":...,"nodes":N,"links":N,"file_url":...}` |
+| `render` | 从库生成静态可视化站点 | `--db`、`--out-dir`（默认 `web/people-network`）、`--title` | `{"ok":true,"out_dir":...,"index":...,"nodes":N,"links":N,"file_url":...}` |
 | `serve` | 渲染并起本地 HTTP 服务（阻塞） | `--db`、`--out-dir`、`--host 127.0.0.1`、`--port 8765`、`--no-browser`、`--no-render` | 先打印 `Serving at http://127.0.0.1:8765/`，直到 Ctrl+C |
 | `stats` | 网络统计 | `--db` | `{"ok":true,"persons":N,"relations":N,"materials":N,"categories":{...},"top_connected":[{"name":...","degree":N}]}` |
 | `search` | 按姓名/别名/备注搜索 | `--query Q`、`--db`、`--limit 20` | `{"ok":true,"query":...,"results":[...]}` |
@@ -29,7 +29,7 @@
 ```json
 {
   "ok": true,
-  "db": "E:\\code\\people-network\\data\\people_network.db",
+  "db": "web-databases/people_network.db",
   "dry_run": false,
   "material_id": 1,
   "persons_created": 12,
@@ -50,13 +50,13 @@
 ```python
 # people_network/db.py  —— 只依赖 db.py 的公开函数
 PROJECT_ROOT: Path            # = Path(__file__).resolve().parent.parent
-DEFAULT_DB: Path              # = PROJECT_ROOT / "data" / "people_network.db"
+DEFAULT_DB: Path              # = PROJECT_ROOT / "web-databases" / "people_network.db"
 
 def connect(db_path: str | Path | None = None) -> sqlite3.Connection
     # row_factory=sqlite3.Row；执行 PRAGMA foreign_keys=ON；父目录不存在时创建
 
 def init_db(conn: sqlite3.Connection, *, force: bool = False) -> bool
-    # 执行 data/schema.sql；返回是否新建
+    # 执行 support/schema.sql；返回是否新建
 
 def normalize_name(value: str) -> str
 def find_person(conn, name_or_alias: str) -> sqlite3.Row | None
@@ -78,7 +78,7 @@ def build_chart_data(conn) -> dict       # {"nodes": [...], "links": [...]}，�
 
 # people_network/render.py
 def render_site(conn, project_root: Path, out_dir: Path, title: str = "人际网") -> dict
-    # 读取 viz/ 模板 -> 写 out_dir/index.html + data.json + 样式/脚本/vendor/img
+    # 读取 people_network/viz/ 模板 -> 写 out_dir/index.html + data.json + 样式/脚本/vendor/img
     # 返回 {"out_dir": str, "index": str, "nodes": int, "links": int, "file_url": str}
 
 # people_network/serve.py

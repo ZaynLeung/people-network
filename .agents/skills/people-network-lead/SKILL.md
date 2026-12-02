@@ -24,11 +24,11 @@ whenToUse: 用于多步骤、跨文件、需要分工或需要先计划后执行
 
 ## 步骤
 
-1. **只读探索**：读 `docs/contracts/data-model.md`、`docs/contracts/cli.md`、`docs/contracts/viz.md`、`docs/contracts/ownership.md` 和 `README.md`；用 `stats`/`search` 看数据现状。完成信号：能说清数据现状、目标产物、受影响目录。
+1. **只读探索**：读 `support/docs/contracts/data-model.md`、`support/docs/contracts/cli.md`、`support/docs/contracts/viz.md`、`support/docs/contracts/ownership.md` 和 `README.md`；用 `stats`/`search` 看数据现状。完成信号：能说清数据现状、目标产物、受影响目录。
 2. **写《执行计划确认单》**：按 `references/plan-template.md` 逐项填，七项不得空缺：任务清单、分工、写作用域、验收标准、预计产物、是否需要多智能体/多 workflow、风险与回滚。完成信号：写作用域两两不重叠，验收标准可被一条命令判定。
 3. **等用户确认**：把确认单放在回复里，以一句明确的"确认后我再开始执行"结尾。完成信号：收到含明确授权的回复。未收到时只做澄清问答，不执行、不派发。
 4. **选编排模式**：改动 ≤2 个文件且必须串行 → 单 agent；≥2 个互不依赖的大块且各有独立写入目录 → 多智能体；≥3 个同构子任务批量扇出（如逐批抽资料、逐条核关系）→ workflow。判断细则与反例读 `references/orchestration-checklist.md`。完成信号：在消息里写明模式与理由。
-5. **派发共享任务**：每个任务写清 `write_scopes`（取自 `docs/contracts/ownership.md`）、`blocked_by`、可执行的验收标准；一个 teammate 一次只认领一个任务。完成信号：任务板无写作用域重叠告警、依赖顺序正确。
+5. **派发共享任务**：每个任务写清 `write_scopes`（取自 `support/docs/contracts/ownership.md`）、`blocked_by`、可执行的验收标准；一个 teammate 一次只认领一个任务。完成信号：任务板无写作用域重叠告警、依赖顺序正确。
 6. **随进度复核**：teammate 汇报必须含改动路径、执行命令、输出摘要。收到后自己抽查 diff 并独立跑一次验证；失败就回滚该作用域并重派，不带着失败继续。
 7. **集成与汇报**：合并后亲自跑全部验证命令，汇总产物、验证结果、遗留问题。未亲自跑过验证不得宣布完成。
 
@@ -49,9 +49,9 @@ whenToUse: 用于多步骤、跨文件、需要分工或需要先计划后执行
 .venv\Scripts\python.exe -m people_network ingest --input examples\three_body_network.json
 .venv\Scripts\python.exe -m people_network stats
 .venv\Scripts\python.exe -m people_network render
-.venv\Scripts\python.exe -m unittest discover -s tests -v
+.venv\Scripts\python.exe -m unittest discover -s support/tests -v
 ```
 
 - 产物：`web\index.html`、`web\data.json` 存在，nodes/links 与 `stats` 一致。
-- 契约对照：四个 skill 的产出都能在 `docs/contracts/` 找到依据；冲突时以契约为准。
+- 契约对照：四个 skill 的产出都能在 `support/docs/contracts/` 找到依据；冲突时以契约为准。
 - 汇报给用户：产物路径 + 验证命令 + 结果摘要 + 遗留问题。

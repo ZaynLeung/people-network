@@ -96,7 +96,7 @@ const LABEL_PERP_STEPS = [0, 0.8, -0.8, 1.6, -1.6, 2.4, -2.4, 3.2, -3.2];
   /* ------------------------------------------------------------------ */
 
   function readNetworkData() {
-    // 契约（docs/contracts/viz.md §2）：JSON.parse(document.getElementById('network-data').textContent)
+    // 契约（support/docs/contracts/viz.md §2）：JSON.parse(document.getElementById('network-data').textContent)
     const holder = document.getElementById('network-data');
     if (!holder) return { raw: null, nodes: [], links: [], placeholder: false };
     const rawText = (holder.textContent || '').trim();

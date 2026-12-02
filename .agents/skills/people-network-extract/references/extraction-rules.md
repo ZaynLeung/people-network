@@ -1,6 +1,6 @@
 # 抽取细则
 
-配合 `people-network-extract` 的 SKILL.md 使用。字段约束以 `docs/contracts/data-model.md` §5 为准，本文件只讲怎么判断。
+配合 `people-network-extract` 的 SKILL.md 使用。字段约束以 `support/docs/contracts/data-model.md` §5 为准，本文件只讲怎么判断。
 
 ## 1. 关系方向
 

@@ -1,6 +1,6 @@
 """本地静态服务：把 render 产物（``web/``）挂到 127.0.0.1 上预览。
 
-契约：``docs/contracts/cli.md`` §3 ``serve_site``。
+契约：``support/docs/contracts/cli.md`` §3 ``serve_site``。
 
 - 只监听回环地址（默认 127.0.0.1:8765），不对外暴露；
 - 先打印 ``Serving at http://127.0.0.1:8765/``，然后阻塞直到 Ctrl+C；

@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "material": {
+    "title": "明日方舟人物关系演示数据",
+    "source": "support/examples/arknights_material.md",
+    "content": "博士是罗德岛的战术指挥官，负责指挥包括阿米娅在内的干员作战。阿米娅是罗德岛的公开领袖，长期由董事会核心成员凯尔希辅佐。凯尔希对失去记忆的博士始终心存戒备。谢拉格的军阀银灰通过喀兰贸易与罗德岛结成盟友，与阿米娅、博士在谢拉格等事件中多次合作。龙门的近卫局督察陈，与阿米娅、博士在龙门事件中并肩作战。企鹅物流的信使能天使与德克萨斯是同事。感染者佣兵拉普兰德对德克萨斯抱有近乎执念的追逐，而德克萨斯对拉普兰德始终保持距离。阿戈尔出身的赏金猎人斯卡蒂，以受雇形式接受罗德岛的委托。整合运动干部霜星与罗德岛为敌，但临终前与阿米娅达成和解、化敌为友。"
+  },
+  "persons": [
+    {
+      "name": "博士",
+      "aliases": ["指挥官"],
+      "gender": "",
+      "avatar": "",
+      "tags": ["罗德岛", "战术指挥官"],
+      "notes": "失忆的罗德岛战术指挥官，玩家角色。"
+    },
+    {
+      "name": "阿米娅",
+      "aliases": [],
+      "gender": "女",
+      "avatar": "",
+      "tags": ["罗德岛", "公开领袖"],
+      "notes": "罗德岛公开领袖，感染者。"
+    },
+    {
+      "name": "凯尔希",
+      "aliases": [],
+      "gender": "女",
+      "avatar": "",
+      "tags": ["罗德岛", "医疗部"],
+      "notes": "罗德岛董事会成员、医疗部主管。"
+    },
+    {
+      "name": "陈",
+      "aliases": ["陈晖洁"],
+      "gender": "女",
+      "avatar": "",
+      "tags": ["龙门", "近卫局"],
+      "notes": "龙门近卫局高级督察。"
+    },
+    {
+      "name": "银灰",
+      "aliases": ["恩希欧迪斯·希瓦艾什"],
+      "gender": "男",
+      "avatar": "",
+      "tags": ["喀兰贸易", "谢拉格"],
+      "notes": "喀兰贸易创始人，谢拉格军阀。"
+    },
+    {
+      "name": "能天使",
+      "aliases": [],
+      "gender": "女",
+      "avatar": "",
+      "tags": ["企鹅物流"],
+      "notes": "企鹅物流信使。"
+    },
+    {
+      "name": "德克萨斯",
+      "aliases": [],
+      "gender": "女",
+      "avatar": "",
+      "tags": ["企鹅物流"],
+      "notes": "企鹅物流信使。"
+    },
+    {
+      "name": "拉普兰德",
+      "aliases": [],
+      "gender": "女",
+      "avatar": "",
+      "tags": ["感染者", "佣兵"],
+      "notes": "感染者佣兵，对德克萨斯异常执着。"
+    },
+    {
+      "name": "斯卡蒂",
+      "aliases": [],
+      "gender": "女",
+      "avatar": "",
+      "tags": ["阿戈尔", "赏金猎人"],
+      "notes": "阿戈尔出身，以赏金猎人身份活动。"
+    },
+    {
+      "name": "霜星",
+      "aliases": ["叶莲娜"],
+      "gender": "女",
+      "avatar": "",
+      "tags": ["整合运动"],
+      "notes": "整合运动干部，感染者。"
+    }
+  ],
+  "relations": [
+    {"source": "博士", "target": "阿米娅", "relation": "指挥", "category": "同事", "confidence": 0.9, "evidence": "博士作为罗德岛战术指挥官，指挥包括阿米娅在内的干员作战。"},
+    {"source": "凯尔希", "target": "阿米娅", "relation": "辅佐", "category": "同事", "confidence": 0.85, "evidence": "凯尔希作为罗德岛核心成员，长期辅佐年轻的阿米娅。"},
+    {"source": "凯尔希", "target": "博士", "relation": "戒备", "category": "敌对", "confidence": 0.7, "evidence": "凯尔希对失去记忆的博士始终心存戒备。"},
+    {"source": "银灰", "target": "阿米娅", "relation": "盟友", "category": "合作", "confidence": 0.8, "evidence": "银灰通过喀兰贸易与罗德岛结成盟友。"},
+    {"source": "银灰", "target": "博士", "relation": "盟友", "category": "合作", "confidence": 0.8, "evidence": "银灰与博士在谢拉格等事件中多次合作。"},
+    {"source": "陈", "target": "阿米娅", "relation": "合作", "category": "合作", "confidence": 0.75, "evidence": "陈代表龙门与罗德岛在主线行动中并肩作战。"},
+    {"source": "陈", "target": "博士", "relation": "合作", "category": "合作", "confidence": 0.7, "evidence": "陈与博士在龙门事件中协同行动。"},
+    {"source": "能天使", "target": "德克萨斯", "relation": "同事", "category": "同事", "confidence": 0.9, "evidence": "能天使与德克萨斯同为企鹅物流信使。"},
+    {"source": "拉普兰德", "target": "德克萨斯", "relation": "执着", "category": "敌对", "confidence": 0.7, "evidence": "拉普兰德对德克萨斯抱有近乎执念的追逐。"},
+    {"source": "德克萨斯", "target": "拉普兰德", "relation": "疏离", "category": "敌对", "confidence": 0.7, "evidence": "德克萨斯对拉普兰德始终保持距离。"},
+    {"source": "斯卡蒂", "target": "博士", "relation": "受雇", "category": "同事", "confidence": 0.6, "evidence": "斯卡蒂以赏金猎人身份接受罗德岛的委托。"},
+    {"source": "霜星", "target": "博士", "relation": "敌对", "category": "敌对", "confidence": 0.8, "evidence": "霜星作为整合运动干部，与罗德岛为敌。"},
+    {"source": "霜星", "target": "阿米娅", "relation": "化敌为友", "category": "合作", "confidence": 0.6, "evidence": "霜星临终前与阿米娅达成和解。"}
+  ]
+}

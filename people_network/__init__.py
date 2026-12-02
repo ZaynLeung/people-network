@@ -1,6 +1,6 @@
 """人际网（People-Network）核心包。
 
-只依赖 Python 标准库。公开接口见 docs/contracts/cli.md §3：
+只依赖 Python 标准库。公开接口见 support/docs/contracts/cli.md §3：
 
 - people_network.db      SQLite 连接、初始化、姓名归一化、去重写入、统计/搜索/路径
 - people_network.ingest  抽取 JSON 读取、校验、入库

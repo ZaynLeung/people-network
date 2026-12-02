@@ -77,7 +77,7 @@ class NormalizeTests(unittest.TestCase):
     def test_path_resolution(self) -> None:
         self.assertEqual(db.resolve_db_path(None), db.DEFAULT_DB)
         self.assertEqual(
-            db.resolve_db_path("data/x.db"), db.PROJECT_ROOT / "data" / "x.db"
+            db.resolve_db_path("web-databases/x.db"), db.PROJECT_ROOT / "web-databases" / "x.db"
         )
         absolute = os.path.join(self.tmpdir_abs(), "x.db")
         self.assertEqual(db.resolve_db_path(absolute), Path(absolute))

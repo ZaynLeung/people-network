@@ -8,11 +8,11 @@ import unittest
 
 from people_network import db
 
-EXAMPLE_PATH = db.PROJECT_ROOT / "examples" / "three_body_network.json"
+EXAMPLE_PATH = db.PROJECT_ROOT / "support" / "examples" / "three_body_network.json"
 
 
 class TempDBTestCase(unittest.TestCase):
-    """每个测试一个临时数据库文件；不碰 data/people_network.db。"""
+    """每个测试一个临时数据库文件；不碰 web-databases/people_network.db。"""
 
     def setUp(self) -> None:
         self._tmpdir = tempfile.TemporaryDirectory()

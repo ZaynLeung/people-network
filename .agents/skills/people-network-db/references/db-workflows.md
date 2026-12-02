@@ -6,7 +6,7 @@
 
 | 命令 | 参数（默认值） | 输出要点 |
 | --- | --- | --- |
-| `init` | `--db`（`data/people_network.db`）、`--force` | `{"ok":true,"db":...,"created":true/false}` |
+| `init` | `--db`（`web-databases/people_network.db`）、`--force` | `{"ok":true,"db":...,"created":true/false}` |
 | `ingest` | `--input FILE`（必填）、`--db`、`--dry-run`、`--fuzzy` | 计数 + warnings + errors；`dry_run` 不写库 |
 | `validate` | `--input FILE`、`--db`、`--fuzzy` | `ok`、`errors`、`warnings`、`counts` |
 | `export` | `--out FILE`、`--db` | `out`、`nodes`、`links` |
@@ -25,7 +25,7 @@
 ```json
 {
   "ok": true,
-  "db": "E:\\code\\people-network\\data\\people_network.db",
+  "db": "web-databases/people_network.db",
   "dry_run": false,
   "material_id": 1,
   "persons_created": 12,
@@ -74,13 +74,13 @@
 
 ```powershell
 # 列出全部人物
-.venv\Scripts\python.exe -c "import sqlite3,json;c=sqlite3.connect('data/people_network.db');print(json.dumps([dict(zip(('id','name','gender','tags'),r)) for r in c.execute('SELECT id,name,gender,tags FROM persons ORDER BY id')],ensure_ascii=False,indent=2))"
+.venv\Scripts\python.exe -c "import sqlite3,json;c=sqlite3.connect('web-databases/people_network.db');print(json.dumps([dict(zip(('id','name','gender','tags'),r)) for r in c.execute('SELECT id,name,gender,tags FROM persons ORDER BY id')],ensure_ascii=False,indent=2))"
 
 # 某人的全部出入关系
-.venv\Scripts\python.exe -c "import sqlite3,json;c=sqlite3.connect('data/people_network.db');print(json.dumps([dict(r) for r in c.execute('SELECT s.name AS src, r.relation, t.name AS dst, r.confidence FROM relations r JOIN persons s ON s.id=r.source_id JOIN persons t ON t.id=r.target_id WHERE s.name=? OR t.name=?',('叶文洁','叶文洁'))],ensure_ascii=False,indent=2))"
+.venv\Scripts\python.exe -c "import sqlite3,json;c=sqlite3.connect('web-databases/people_network.db');print(json.dumps([dict(r) for r in c.execute('SELECT s.name AS src, r.relation, t.name AS dst, r.confidence FROM relations r JOIN persons s ON s.id=r.source_id JOIN persons t ON t.id=r.target_id WHERE s.name=? OR t.name=?',('叶文洁','叶文洁'))],ensure_ascii=False,indent=2))"
 
 # 检查重复关系（理论上有唯一约束，应为空）
-.venv\Scripts\python.exe -c "import sqlite3;c=sqlite3.connect('data/people_network.db');print(list(c.execute('SELECT source_id,target_id,relation,COUNT(*) FROM relations GROUP BY 1,2,3 HAVING COUNT(*)>1')))"
+.venv\Scripts\python.exe -c "import sqlite3;c=sqlite3.connect('web-databases/people_network.db');print(list(c.execute('SELECT source_id,target_id,relation,COUNT(*) FROM relations GROUP BY 1,2,3 HAVING COUNT(*)>1')))"
 ```
 
 - 写操作一律走 CLI，不要直接 `INSERT`/`UPDATE`，否则绕过归一化与去重。

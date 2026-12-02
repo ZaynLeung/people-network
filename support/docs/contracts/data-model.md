@@ -4,7 +4,7 @@
 
 ## 1. SQLite 表
 
-DDL 唯一来源：`data/schema.sql`。
+DDL 唯一来源：`support/schema.sql`。
 
 | 表 | 用途 | 关键约束 |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ skill `people-network-extract` 的产出，也是 `ingest` 的输入：
   "version": 1,
   "material": {
     "title": "三体人物关系演示数据",
-    "source": "examples/three_body_story.md",
+    "source": "support/examples/three_body_story.md",
     "content": "原始资料全文（可选，建议保留）"
   },
   "persons": [

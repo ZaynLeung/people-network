@@ -5,7 +5,7 @@
 ## 填写规则
 
 - 七项字段全部要有内容；没有就写"无"，不要留空。
-- 写作用域必须写到目录或文件级，且**两两不重叠**；以 `docs/contracts/ownership.md` 为准。
+- 写作用域必须写到目录或文件级，且**两两不重叠**；以 `support/docs/contracts/ownership.md` 为准。
 - 验收标准必须是可执行判定：一条命令 + 预期输出/退出码，或一个明确的可检条件。
 - 不确定的地方写进"风险与回滚"，不要用模糊措辞掩盖。
 - 确认单用中文、可直接贴给用户，不要夹内部推理。
@@ -53,36 +53,36 @@
 ```markdown
 ## 执行计划确认单
 
-**目标**：把 examples/three_body_story.md 抽成 JSON，入库后渲染成可打开的关系图。
+**目标**：把 support/examples/three_body_story.md 抽成 JSON，入库后渲染成可打开的关系图。
 
 **任务清单**
-1. 抽取 examples/three_body_story.md → out/three_body_extract.json → 验收：validate ok=true
-2. 入库 out/three_body_extract.json → 验收：ingest 退出码 0，persons/relations 计数合理
-3. 渲染并本地预览 → 验收：render 退出码 0，web/index.html 可打开
+1. 抽取 support/examples/three_body_story.md → artifacts/out/three_body_extract.json → 验收：validate ok=true
+2. 入库 artifacts/out/three_body_extract.json → 验收：ingest 退出码 0，persons/relations 计数合理
+3. 渲染并本地预览 → 验收：render 退出码 0，web/people-network/index.html 可打开
 
 **分工**
 | 角色 | 负责 | 写作用域 | 依赖 |
 | --- | --- | --- | --- |
-| 单 agent | 任务 1–3 串行 | `out/`、`data/`、`web/` | 无 |
+| 单 agent | 任务 1–3 串行 | `artifacts/out/`、`web-databases/`、`web/people-network/` | 无 |
 
 **写作用域**
-- `out/`、`data/people_network.db`、`web/`：单 agent
+- `artifacts/out/`、`web-databases/people_network.db`、`web/people-network/`：单 agent
 - 检查：无重叠
 
 **验收标准**
-- `.venv\Scripts\python.exe -m people_network validate --input out\three_body_extract.json` → ok=true
+- `.venv\Scripts\python.exe -m people_network validate --input artifacts\out\three_body_extract.json` → ok=true
 - `.venv\Scripts\python.exe -m people_network stats` → persons>0 且 relations>0
 
 **预计产物**
-- out/three_body_extract.json、data/people_network.db、web/index.html
+- artifacts/out/three_body_extract.json、web-databases/people_network.db、web/people-network/index.html
 
 **编排方式**
 - 选择：单 agent（3 步串行，写库必须串行）
 - 理由：无并行收益，涉及同一数据库
 
 **风险与回滚**
-- 抽取有歧义 → 保留 notes 与 evidence，先 validate 再入库；失败删 out/ 重做
-- 误覆盖数据库 → 先备份 data/people_network.db
+- 抽取有歧义 → 保留 notes 与 evidence，先 validate 再入库；失败删 artifacts/out/ 重做
+- 误覆盖数据库 → 先备份 web-databases/people_network.db
 
 **需要用户确认**
 确认后我再开始执行。

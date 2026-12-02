@@ -1,6 +1,6 @@
 """命令行入口：``python -m people_network <command>``。
 
-契约：docs/contracts/cli.md
+契约：support/docs/contracts/cli.md
 - stdout 打印单个 UTF-8 JSON 对象（ensure_ascii=False, indent=2），调试信息走 stderr；
 - 退出码 0 成功 / 2 输入或校验错误 / 1 运行时异常；
 - render/serve 命令在函数内延迟 import，避免并行开发时相互阻塞。
@@ -261,7 +261,7 @@ def _add_db(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--db",
         default=None,
-        help="SQLite 数据库路径（默认 data/people_network.db，相对路径按项目根目录解析）",
+        help="SQLite 数据库路径（默认 web-databases/people_network.db，相对路径按项目根目录解析）",
     )
 
 
@@ -294,13 +294,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_export.set_defaults(func=_cmd_export)
 
     p_render = sub.add_parser("render", help="从库生成静态可视化站点")
-    p_render.add_argument("--out-dir", default="web", help="输出目录（默认 web）")
+    p_render.add_argument("--out-dir", default="web/people-network", help="输出目录（默认 web/people-network）")
     p_render.add_argument("--title", default="人际网", help="页面标题")
     _add_db(p_render)
     p_render.set_defaults(func=_cmd_render)
 
     p_serve = sub.add_parser("serve", help="渲染并起本地 HTTP 服务（阻塞）")
-    p_serve.add_argument("--out-dir", default="web", help="输出目录（默认 web）")
+    p_serve.add_argument("--out-dir", default="web/people-network", help="输出目录（默认 web/people-network）")
     p_serve.add_argument("--title", default="人际网", help="页面标题")
     p_serve.add_argument("--host", default="127.0.0.1", help="监听地址")
     p_serve.add_argument("--port", type=int, default=8765, help="监听端口")

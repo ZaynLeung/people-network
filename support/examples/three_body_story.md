@@ -1,7 +1,7 @@
 # 三体人物关系（自然语言演示材料）
 
 > 用途：`people-network-extract` skill 的演示输入。把它丢给抽取 skill，应产出符合
-> `docs/contracts/data-model.md` §5 的 JSON，再交给 `people-network-db` 入库。
+> `support/docs/contracts/data-model.md` §5 的 JSON，再交给 `people-network-db` 入库。
 > 本文件是自写摘要，不是小说原文。
 
 红岸基地的天体物理学家叶文洁，是理论物理学家杨冬的母亲。杨冬后来因为「物理学不存在」而自杀，她的未婚夫是丁仪。多年后，纳米材料学家汪淼被卷入一场针对科学家的恐吓事件，负责保护他的是老刑警史强，而史强的上级是作战中心的常伟思将军。

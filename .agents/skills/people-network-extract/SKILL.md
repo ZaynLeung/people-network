@@ -1,16 +1,16 @@
 ---
 name: people-network-extract
-description: 把文章、聊天记录、笔记等自然语言资料抽取成人际网可入库 JSON（version/persons/relations，格式见 docs/contracts/data-model.md §5），并处理关系方向、别名、置信度、证据片段与同人判定。用户说"把这段资料整理成人物关系""抽取人物关系""生成能入库的 JSON""这两个人是什么关系"时使用。
+description: 把文章、聊天记录、笔记等自然语言资料抽取成人际网可入库 JSON（version/persons/relations，格式见 support/docs/contracts/data-model.md §5），并处理关系方向、别名、置信度、证据片段与同人判定。用户说"把这段资料整理成人物关系""抽取人物关系""生成能入库的 JSON""这两个人是什么关系"时使用。
 whenToUse: 用于从新资料产出抽取 JSON。已有数据库的查询、入库、统计用 people-network-db；改图形样式用 people-network-viz；需要先计划分工时先走 people-network-lead。
 ---
 
 # 从自然语言资料抽取人际网 JSON
 
-输入：一段文章、聊天记录或笔记。输出：符合 `docs/contracts/data-model.md` §5 的单个 JSON 文件，能直接通过 `people_network validate`，再交给 `people-network-db` 入库。
+输入：一段文章、聊天记录或笔记。输出：符合 `support/docs/contracts/data-model.md` §5 的单个 JSON 文件，能直接通过 `people_network validate`，再交给 `people-network-db` 入库。
 
 ## 步骤
 
-1. **锁定输入与输出**：确认资料位置（文件或用户粘贴文本）和输出路径（用户指定，默认建议 `out/<主题>_extract.json`）。不写 `docs/`、`examples/`、`README.md`，不覆盖已有文件除非用户同意。完成信号：输入可读、输出路径确定。
+1. **锁定输入与输出**：确认资料位置（文件或用户粘贴文本）和输出路径（用户指定，默认建议 `artifacts/out/<主题>_extract.json`）。不写 `support/docs/`、`support/examples/`、`README.md`，不覆盖已有文件除非用户同意。完成信号：输入可读、输出路径确定。
 2. **通读并建人物清单**：给每个出现的人物建一条 `persons`。`name` 用资料里的正式写法；`aliases` 收全名、称呼、代号、昵称；`gender` 只有资料能判断才填，否则留 `""`；`tags` 放身份/组织；`notes` 放无法结构化但有用的信息。完成信号：后面每条关系的 source/target 都能在本批 `persons` 或库里解析到。
 3. **抽关系并定方向**：`source` 是主体，`target` 是对象。把句子读成"A 对 B 是 relation"再落笔；"A 是 B 的母亲" → A→B「母亲」，"A 被 B 保护" → B→A「保护」，"A 与 B 是同事" → 选主要一方录一条，不要双向重复。一句话含多层关系就拆成多条。完成信号：每条都能顺畅读成"source 对 target 是 relation"。
 4. **补全字段**：`category` 用枚举（亲属/朋友/同事/师生/恋人/敌对/合作/其他）；`relation` 文本要短（≤50 字符）；`confidence` 按证据强度给 0.6–1.0（原文直述 ≥0.9，可推断 0.6–0.8）；`evidence` 必须是原文片段（≤500 字符），不要改写或翻译。完成信号：每条关系都有 `evidence` 和 `confidence`。

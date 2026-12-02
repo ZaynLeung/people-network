@@ -1,6 +1,6 @@
 # 常见改造配方
 
-配合 `people-network-viz` 的 SKILL.md 使用。先确认 `viz/app.js` 顶部的键名存在；键名以实际代码为准，契约见 `docs/contracts/viz.md` §4。每条配方改完都要 `node --check viz\app.js` + `render` + 打开 `file_url` 目测。
+配合 `people-network-viz` 的 SKILL.md 使用。先确认 `people_network/viz/app.js` 顶部的键名存在；键名以实际代码为准，契约见 `support/docs/contracts/viz.md` §4。每条配方改完都要 `node --check people_network\viz\app.js` + `render` + 打开 `file_url` 目测。
 
 ## 1. 调整松紧（图太挤 / 太空）
 
@@ -24,7 +24,7 @@ palette: {
 
 - 只改 `palette` 就能同时影响连线颜色与图例；不要在两处硬编码颜色。
 - 背景是浅色时避免高饱和+高明度同色系；确认图例文字仍可读。
-- 导出层（Python）也有 category→hex 映射；只改前端时 `web/data.json` 里的 `color` 仍来自后端，若发现连线颜色不变，检查 app.js 是否优先用了 `link.color`。需要改导出配色时属于 Python 侧，报告 Lead。
+- 导出层（Python）也有 category→hex 映射；只改前端时 `web/people-network/data.json` 里的 `color` 仍来自后端，若发现连线颜色不变，检查 app.js 是否优先用了 `link.color`。需要改导出配色时属于 Python 侧，报告 Lead。
 
 ## 3. 节点大小与头像
 
@@ -76,7 +76,7 @@ const html = `<b>${d.name}</b><br>${(d.tags || []).join(' · ')}`;
 
 ## 8. 改标题 / 空库提示
 
-- 标题：`render --title "我的关系网"` 或直接改 `viz/index.html` 的 `__TITLE__` 上下文；不要在 app.js 里写死。
+- 标题：`render --title "我的关系网"` 或直接改 `people_network/viz/index.html` 的 `__TITLE__` 上下文；不要在 app.js 里写死。
 - 空库提示：找到 `nodes.length === 0` 分支，显示「数据库里还没有人物，先运行 ingest」，并隐藏图例/搜索。
 
 ## 9. 加深搜索
@@ -85,7 +85,7 @@ const html = `<b>${d.name}</b><br>${(d.tags || []).join(' · ')}`;
 
 ## 10. 反模式
 
-- 改 `viz/vendor/d3.v7.min.js` 或升级 D3：破坏离线与稳定性。
+- 改 `people_network/viz/vendor/d3.v7.min.js` 或升级 D3：破坏离线与稳定性。
 - 引入 npm/webpack/babel/CDN/ES module：违反"无构建链、`file://` 可看"契约。
 - 改 `web/` 下的产物：下次 render 会被覆盖。
 - 在 app.js 里硬编码数据：数据必须来自内联 `network-data`。
