@@ -1,4 +1,4 @@
-"""导出层：把数据库内容转成可视化 JSON（data-model.md §5/§6）。"""
+"""导出层：把数据库内容转成可视化 JSON（data-model.md §8/§9）。"""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from typing import Any
 
 from . import db
 
-# data-model.md §5：category -> color（hex 不带 #）
+# data-model.md §8：category -> color（hex 不带 #，含 v0.2 组织关系）
 CATEGORY_COLORS: dict[str, str] = {
     "亲属": "e07a5f",
     "朋友": "6a994e",
@@ -19,11 +19,25 @@ CATEGORY_COLORS: dict[str, str] = {
     "恋人": "d64f8a",
     "敌对": "c0392b",
     "合作": "2a9d8f",
+    "包含": "e9c46a",
+    "成员": "0b7285",
+    "领导": "f4a261",
+    "资助": "5c6b73",
     "其他": "8d99ae",
 }
 
 DEFAULT_CATEGORY_COLOR = CATEGORY_COLORS["其他"]
 KNOWN_CATEGORIES = tuple(CATEGORY_COLORS)
+# data-model.md §5：对称关系按 **relation 文本** 判定（只录一条，前端不画箭头）。
+# category=合作 但 relation 是「保护/邀请/追随/利用/共同创办人」等人物间关系时仍是有向关系。
+SYMMETRIC_RELATIONS = {
+    "合作",
+    "产学研合作",
+    "孵化合作",
+    "联合",
+    "伙伴",
+    "战略合作",
+}
 
 _HEX_RE = re.compile(r"^[0-9a-fA-F]{6}$")
 
@@ -46,72 +60,172 @@ def category_color(category: Any, explicit: Any = "") -> str:
     return CATEGORY_COLORS.get(normalize_category(category), DEFAULT_CATEGORY_COLOR)
 
 
+def is_symmetric(relation: Any) -> bool:
+    """relation 文本是否属于对称关系（合作 / 产学研合作 / 孵化合作 / 联合 / 伙伴 / 战略合作）。"""
+
+    text = "" if relation is None else str(relation).strip()
+    return text in SYMMETRIC_RELATIONS
+
+
+def _table_exists(conn: sqlite3.Connection, table: str) -> bool:
+    try:
+        row = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (table,)
+        ).fetchone()
+    except sqlite3.OperationalError:
+        return False
+    return row is not None
+
+
+def _relations_have_types(conn: sqlite3.Connection) -> bool:
+    try:
+        columns = {
+            str(row[1]) for row in conn.execute("PRAGMA table_info(relations)").fetchall()
+        }
+    except sqlite3.OperationalError:
+        return False
+    return {"source_type", "target_type"} <= columns
+
+
+def _alias_map(
+    conn: sqlite3.Connection, entity_type: str
+) -> dict[int, list[tuple[str, str]]]:
+    mapping: dict[int, list[tuple[str, str]]] = {}
+    for entity_id, alias_key, display in db.fetch_alias_entries(conn, entity_type):
+        mapping.setdefault(entity_id, []).append((alias_key, display))
+    return mapping
+
+
+def _display_aliases(
+    entries: list[tuple[str, str]], name_key: str
+) -> list[str]:
+    # alias 表里也存了 name 本身（查重需要），展示别名时剔除。
+    return [display for alias_key, display in entries if alias_key != name_key]
+
+
 def build_chart_data(conn: sqlite3.Connection) -> dict:
-    """构造 {nodes, links}；links 的 source/target 是 nodes 数组下标。"""
+    """构造 v2 {nodes, links}；links 的 source/target 是 nodes 数组下标。
+
+    节点顺序：人物（按 id 升序）→ 组织（按 id 升序）。v1 纯人物库也能导出
+    （所有节点 type=person、所有连线 person→person）。
+    """
 
     nodes: list[dict] = []
-    index_by_person_id: dict[int, int] = {}
+    index_by_key: dict[tuple[str, int], int] = {}
+
+    person_aliases = _alias_map(conn, "person")
+    org_aliases = _alias_map(conn, "organization")
+
     try:
         person_rows = conn.execute(
             "SELECT id, name, gender, avatar, tags, notes FROM persons ORDER BY id"
         ).fetchall()
-        relation_rows = conn.execute(
-            "SELECT source_id, target_id, relation, category, color, confidence, evidence "
-            "FROM relations ORDER BY id"
-        ).fetchall()
     except sqlite3.OperationalError:
-        return {"nodes": [], "links": []}
-
-    # person_id -> [(归一化 alias key, display 原始写法)]
-    alias_map: dict[int, list[tuple[str, str]]] = {}
-    for person_id, alias_key, display in db.fetch_alias_entries(conn):
-        alias_map.setdefault(person_id, []).append((alias_key, display))
+        person_rows = []
 
     for row in person_rows:
-        person_id = int(row["id"])
+        entity_id = int(row["id"])
         name = str(row["name"])
-        index = len(nodes)
-        index_by_person_id[person_id] = index
-        # person_aliases 里也存了 name 本身（查重需要），展示别名时剔除；
-        # 展示用 display 原始写法（data-model.md §3），匹配才用归一化 key。
         name_key = db.normalize_name(name)
-        aliases = [
-            display
-            for alias_key, display in alias_map.get(person_id, [])
-            if alias_key != name_key
-        ]
+        index = len(nodes)
+        index_by_key[("person", entity_id)] = index
         nodes.append(
             {
-                # 必填字段（data-model.md §6）
-                "id": person_id,
-                "role_id": person_id,
+                "id": entity_id,
+                "role_id": entity_id,
+                "type": "person",
                 "name": name,
                 "avatar": str(row["avatar"] or ""),
                 "group": index + 1,
                 "tags": db.parse_tags(row["tags"]),
-                # 可选附加字段（Lead 裁决，便于浮层展示）
                 "gender": str(row["gender"] or ""),
-                "aliases": aliases,
+                "aliases": _display_aliases(
+                    person_aliases.get(entity_id, []), name_key
+                ),
                 "notes": str(row["notes"] or ""),
             }
         )
 
+    org_rows: list[sqlite3.Row] = []
+    if _table_exists(conn, "organizations"):
+        try:
+            org_rows = conn.execute(
+                "SELECT id, name, org_type, avatar, tags, notes "
+                "FROM organizations ORDER BY id"
+            ).fetchall()
+        except sqlite3.OperationalError:
+            org_rows = []
+
+    for row in org_rows:
+        entity_id = int(row["id"])
+        name = str(row["name"])
+        name_key = db.normalize_name(name)
+        index = len(nodes)
+        index_by_key[("organization", entity_id)] = index
+        nodes.append(
+            {
+                "id": entity_id,
+                "role_id": entity_id,
+                "type": "organization",
+                "org_type": str(row["org_type"] or db.DEFAULT_ORG_TYPE),
+                "name": name,
+                "avatar": str(row["avatar"] or ""),
+                "group": index + 1,
+                "tags": db.parse_tags(row["tags"]),
+                "aliases": _display_aliases(org_aliases.get(entity_id, []), name_key),
+                "notes": str(row["notes"] or ""),
+            }
+        )
+
+    if _relations_have_types(conn):
+        try:
+            relation_rows = conn.execute(
+                "SELECT source_type, source_id, target_type, target_id, relation, "
+                "category, color, confidence, evidence FROM relations ORDER BY id"
+            ).fetchall()
+        except sqlite3.OperationalError:
+            relation_rows = []
+        typed_rows = [
+            (
+                str(row["source_type"]),
+                int(row["source_id"]),
+                str(row["target_type"]),
+                int(row["target_id"]),
+                row,
+            )
+            for row in relation_rows
+        ]
+    else:
+        # 未迁移的 v1 库：所有关系都是 person → person。
+        try:
+            relation_rows = conn.execute(
+                "SELECT source_id, target_id, relation, category, color, "
+                "confidence, evidence FROM relations ORDER BY id"
+            ).fetchall()
+        except sqlite3.OperationalError:
+            relation_rows = []
+        typed_rows = [
+            ("person", int(row["source_id"]), "person", int(row["target_id"]), row)
+            for row in relation_rows
+        ]
+
     links: list[dict] = []
-    for row in relation_rows:
-        source_index = index_by_person_id.get(int(row["source_id"]))
-        target_index = index_by_person_id.get(int(row["target_id"]))
+    for source_type, source_id, target_type, target_id, row in typed_rows:
+        source_index = index_by_key.get((source_type, source_id))
+        target_index = index_by_key.get((target_type, target_id))
         if source_index is None or target_index is None:
             continue
         category = normalize_category(row["category"])
         links.append(
             {
-                # 必填字段
                 "source": source_index,
                 "target": target_index,
                 "relation": str(row["relation"]),
                 "category": category,
                 "color": category_color(category, row["color"]),
-                # 可选附加字段（Lead 裁决，便于浮层展示证据/置信度）
+                "source_type": source_type,
+                "target_type": target_type,
+                "symmetric": is_symmetric(row["relation"]),
                 "confidence": float(row["confidence"]),
                 "evidence": str(row["evidence"] or ""),
             }
@@ -138,8 +252,10 @@ __all__ = [
     "CATEGORY_COLORS",
     "DEFAULT_CATEGORY_COLOR",
     "KNOWN_CATEGORIES",
+    "SYMMETRIC_RELATIONS",
     "normalize_category",
     "category_color",
+    "is_symmetric",
     "build_chart_data",
     "write_chart_data",
 ]

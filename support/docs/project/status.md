@@ -5,13 +5,14 @@
 
 ## 当前版本
 
-- 版本：`v0.2-plan`（规划中）
+- 版本：`v0.2`（已交付）
 - 最后更新：2026-12-02
 - 可运行基线：`v0.1` 人物网络（SQLite + Python CLI + D3 v7）
-- 进行中：组织+人物混合关系图（schema v2，见 `roadmap.md`）
+- 下一阶段：`v0.3` 层级可视化与查询增强（见 `roadmap.md`）
 
 ## 版本记录
 
+- **v0.2** (2026-12-02)：组织+人物混合关系图已交付：schema v2（`organizations` + 多态 `relations` + v1 自动迁移）、组织查询（orgs/members/org-tree/person-orgs）、类型分型可视化、4 个 skill 升级；演示数据港科大 + 李泽湘生态（15 节点 / 26 关系）；150 个测试全绿；独立验收 PASS（264/264 断言，P1 对称箭头问题已修复并复验）。
 - **目录重组** (2026-12-02)：根目录收敛为 5 个可见目录（`people_network/`、`support/`、`web-databases/`、`web/`、`artifacts/`）；数据、支撑件、AI 中间产物分类归档；代码默认路径与全部文档/skill 同步更新。
 - **v0.2-plan** (2026-12-02)：确定扩展方向为组织+人物混合关系图；建立 `AGENTS.md` 与 `support/docs/project/` 动态记录。
 - **v0.1** (基线)：纯人物网络；已落地三体（15 人 / 24 关系）与明日方舟（10 人 / 13 关系）两套独立库与站点。
@@ -20,7 +21,7 @@
 
 ### 2026-12-02
 
-- 已完成：项目现状分析；`AGENTS.md` 拆分为稳定指南 + `support/docs/project/` 动态记录；明日方舟独立库/站点落地（三体图未受影响）；根目录分类重组（`support/`、`web-databases/`、`artifacts/`、`web/<主题>/`）。
+- 已完成：项目现状分析；`AGENTS.md` 拆分；明日方舟独立库/站点；根目录分类重组；v0.2 设计与契约 v2、schema v2、db/ingest/export/cli 多态关系与组织查询、v1→v2 迁移、类型分型可视化、4 个 skill 升级；默认三库迁移完成，港科大演示站点 `web/hkust/` 生成；150 单测全绿；独立验收 PASS（264/264 断言）。
 - 当前阻塞：无
-- 下一步：落地 schema v2（`organizations`）并更新 `support/docs/contracts/data-model.md`
-- 待决策：`relations` 表采用多态字段还是新建 `entity_relations` 表（见 `decisions.md`）
+- 下一步：v0.3 层级可视化与查询增强
+- 待决策：无

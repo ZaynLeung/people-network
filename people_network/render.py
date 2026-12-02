@@ -1,10 +1,11 @@
-"""把数据库导出结果渲染成静态可视化站点（默认 ``web/``）。
+"""把数据库导出结果渲染成静态可视化站点（web/<主题>/）。
 
-契约：``support/docs/contracts/viz.md``、``support/docs/contracts/cli.md`` §3。
+契约：``support/docs/contracts/viz.md`` v2、``support/docs/contracts/cli.md`` §3。
 
 ``render_site`` 做四件事：
-1. 用 ``export.build_chart_data(conn)`` 取可视化数据（data-model.md §6）；
-2. 把项目内的本地头像复制到 ``<out_dir>/img/`` 并把 ``node["avatar"]`` 重写为
+1. 用 ``export.build_chart_data(conn)`` 取可视化数据（data-model.md §9：人物 + 组织节点、
+   多态关系、``symmetric`` 标记）；
+2. 把项目内的本地头像/组织 logo 复制到 ``<out_dir>/img/`` 并把 ``node["avatar"]`` 重写为
    ``img/<basename>``（http(s)/data URL 原样保留，找不到文件则留空由前端首字兜底）；
 3. 用包内 ``viz/``（``people_network/viz/``）的模板/样式/脚本生成站点，数据**内联**进 index.html（``<`` 转义为
    ``\\u003c``），因此 ``file://`` 直接打开即可，不依赖 fetch；

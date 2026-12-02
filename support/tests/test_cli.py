@@ -69,7 +69,10 @@ class CliEndToEndTests(TempDBTestCase):
         self.assertEqual(code, 0)
         self.assertEqual(payload["errors"], [])
         self.assertEqual(payload["warnings"], [])
-        self.assertEqual(payload["counts"], {"persons": 15, "relations": 24})
+        self.assertEqual(
+            payload["counts"],
+            {"persons": 15, "organizations": 0, "relations": 24},
+        )
 
         out_path = os.path.join(self.tmpdir, "out", "export.json")
         code, payload = run_cli(

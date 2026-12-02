@@ -1,0 +1,160 @@
+{
+  "version": 2,
+  "material": {
+    "title": "香港科技大学与李泽湘生态演示数据",
+    "source": "support/examples/hkust_li_material.md",
+    "content": "香港科技大学设有工学院，工学院下设电子及计算机工程学系，系里设有自动化技术研究中心。李泽湘与高秉强都是电子及计算机工程学系的教授，李泽湘曾担任自动化技术研究中心主任。汪滔毕业于香港科技大学，是李泽湘的学生；他创办了大疆创新并担任 CEO。李泽湘是汪滔的导师，也是大疆创新的早期投资人。大疆创新与香港科技大学在科研和人才培养上有长期合作。高秉强与吴宏都是固高科技的联合创始人，高秉强任联合创始人、吴宏任总经理；固高科技源自香港科技大学的科研成果转化，与学校保持产学研合作。李泽湘创办了松山湖机器人产业基地（XbotPark），石金博与张峻彬都在该基地创业/孵化，二人也都是李泽湘的学生。松山湖机器人产业基地与香港科技大学在创业孵化上合作。叶玉如自 2022 年起担任香港科技大学校长，陈繁昌于 2009–2018 年担任该校校长；叶玉如与李泽湘同为香港科技大学教授。"
+  },
+  "persons": [
+    {
+      "name": "李泽湘",
+      "aliases": ["李教授"],
+      "gender": "男",
+      "avatar": "",
+      "tags": ["教授", "创业者"],
+      "notes": "香港科技大学电子及计算机工程学系教授；固高科技联合创始人；大疆创新早期投资人；松山湖机器人产业基地创办人。"
+    },
+    {
+      "name": "汪滔",
+      "aliases": ["Frank Wang"],
+      "gender": "男",
+      "avatar": "",
+      "tags": ["大疆创始人"],
+      "notes": "香港科技大学校友，大疆创新创始人兼 CEO。"
+    },
+    {
+      "name": "高秉强",
+      "aliases": ["高教授"],
+      "gender": "男",
+      "avatar": "",
+      "tags": ["教授", "固高联合创始人"],
+      "notes": "香港科技大学电子及计算机工程学系教授，固高科技联合创始人。"
+    },
+    {
+      "name": "吴宏",
+      "aliases": [],
+      "gender": "男",
+      "avatar": "",
+      "tags": ["固高科技"],
+      "notes": "固高科技联合创始人、总经理。"
+    },
+    {
+      "name": "叶玉如",
+      "aliases": ["Nancy Ip"],
+      "gender": "女",
+      "avatar": "",
+      "tags": ["校长", "神经科学家"],
+      "notes": "香港科技大学校长（2022 年起）。"
+    },
+    {
+      "name": "陈繁昌",
+      "aliases": ["Tony Chan"],
+      "gender": "男",
+      "avatar": "",
+      "tags": ["前校长", "数学家"],
+      "notes": "香港科技大学前校长（2009–2018）。"
+    },
+    {
+      "name": "石金博",
+      "aliases": [],
+      "gender": "男",
+      "avatar": "",
+      "tags": ["李群自动化创始人"],
+      "notes": "香港科技大学博士，李群自动化创始人，在松山湖机器人产业基地创业。"
+    },
+    {
+      "name": "张峻彬",
+      "aliases": [],
+      "gender": "男",
+      "avatar": "",
+      "tags": ["云鲸智能创始人"],
+      "notes": "香港科技大学毕业生，云鲸智能创始人，在松山湖机器人产业基地孵化。"
+    }
+  ],
+  "organizations": [
+    {
+      "name": "香港科技大学",
+      "aliases": ["港科大", "HKUST"],
+      "org_type": "school",
+      "avatar": "",
+      "tags": ["高校", "香港"],
+      "notes": "香港的研究型大学。"
+    },
+    {
+      "name": "香港科技大学工学院",
+      "aliases": ["工学院"],
+      "org_type": "department",
+      "avatar": "",
+      "tags": ["学院"],
+      "notes": "香港科技大学下属工学院。"
+    },
+    {
+      "name": "电子及计算机工程学系",
+      "aliases": ["ECE"],
+      "org_type": "department",
+      "avatar": "",
+      "tags": ["院系"],
+      "notes": "香港科技大学工学院下属学系。"
+    },
+    {
+      "name": "自动化技术研究中心",
+      "aliases": ["自动化中心"],
+      "org_type": "lab",
+      "avatar": "",
+      "tags": ["实验室", "研究中心"],
+      "notes": "电子及计算机工程学系下属研究中心，李泽湘曾任主任。"
+    },
+    {
+      "name": "大疆创新",
+      "aliases": ["DJI", "大疆"],
+      "org_type": "company",
+      "avatar": "",
+      "tags": ["无人机", "科技公司"],
+      "notes": "汪滔创办的无人机公司。"
+    },
+    {
+      "name": "固高科技",
+      "aliases": ["固高"],
+      "org_type": "company",
+      "avatar": "",
+      "tags": ["自动化", "科技公司"],
+      "notes": "由李泽湘、高秉强、吴宏联合创办的自动化科技公司。"
+    },
+    {
+      "name": "松山湖机器人产业基地",
+      "aliases": ["XbotPark", "松山湖基地"],
+      "org_type": "incubator",
+      "avatar": "",
+      "tags": ["孵化器", "产学研基地"],
+      "notes": "李泽湘创办的机器人创业孵化基地。"
+    }
+  ],
+  "relations": [
+    {"source": "香港科技大学", "source_type": "organization", "target": "香港科技大学工学院", "target_type": "organization", "relation": "包含", "category": "包含", "confidence": 0.95, "evidence": "香港科技大学工学院是香港科技大学下属学院。"},
+    {"source": "香港科技大学工学院", "source_type": "organization", "target": "电子及计算机工程学系", "target_type": "organization", "relation": "包含", "category": "包含", "confidence": 0.95, "evidence": "电子及计算机工程学系隶属香港科技大学工学院。"},
+    {"source": "电子及计算机工程学系", "source_type": "organization", "target": "自动化技术研究中心", "target_type": "organization", "relation": "包含", "category": "包含", "confidence": 0.9, "evidence": "自动化技术研究中心设在电子及计算机工程学系。"},
+    {"source": "李泽湘", "source_type": "person", "target": "电子及计算机工程学系", "target_type": "organization", "relation": "隶属", "category": "成员", "confidence": 0.95, "evidence": "李泽湘长期任教于香港科技大学电子及计算机工程学系。"},
+    {"source": "高秉强", "source_type": "person", "target": "电子及计算机工程学系", "target_type": "organization", "relation": "隶属", "category": "成员", "confidence": 0.9, "evidence": "高秉强长期任教于香港科技大学电子及计算机工程学系。"},
+    {"source": "汪滔", "source_type": "person", "target": "香港科技大学", "target_type": "organization", "relation": "校友", "category": "成员", "confidence": 0.9, "evidence": "汪滔毕业于香港科技大学。"},
+    {"source": "石金博", "source_type": "person", "target": "松山湖机器人产业基地", "target_type": "organization", "relation": "入驻", "category": "成员", "confidence": 0.75, "evidence": "石金博在松山湖机器人产业基地创业。"},
+    {"source": "张峻彬", "source_type": "person", "target": "松山湖机器人产业基地", "target_type": "organization", "relation": "入驻", "category": "成员", "confidence": 0.75, "evidence": "张峻彬在松山湖机器人产业基地孵化创业。"},
+    {"source": "叶玉如", "source_type": "person", "target": "香港科技大学", "target_type": "organization", "relation": "校长", "category": "领导", "confidence": 0.95, "evidence": "叶玉如自 2022 年起担任香港科技大学校长。"},
+    {"source": "陈繁昌", "source_type": "person", "target": "香港科技大学", "target_type": "organization", "relation": "前校长", "category": "领导", "confidence": 0.95, "evidence": "陈繁昌于 2009–2018 年担任香港科技大学校长。"},
+    {"source": "李泽湘", "source_type": "person", "target": "自动化技术研究中心", "target_type": "organization", "relation": "主任", "category": "领导", "confidence": 0.85, "evidence": "李泽湘曾担任自动化技术研究中心主任。"},
+    {"source": "李泽湘", "source_type": "person", "target": "松山湖机器人产业基地", "target_type": "organization", "relation": "创办人", "category": "领导", "confidence": 0.9, "evidence": "李泽湘创办松山湖机器人产业基地（XbotPark）。"},
+    {"source": "汪滔", "source_type": "person", "target": "大疆创新", "target_type": "organization", "relation": "创始人", "category": "领导", "confidence": 0.95, "evidence": "汪滔创办大疆创新并担任 CEO。"},
+    {"source": "高秉强", "source_type": "person", "target": "固高科技", "target_type": "organization", "relation": "联合创始人", "category": "领导", "confidence": 0.9, "evidence": "高秉强是固高科技联合创始人。"},
+    {"source": "吴宏", "source_type": "person", "target": "固高科技", "target_type": "organization", "relation": "总经理", "category": "领导", "confidence": 0.9, "evidence": "吴宏是固高科技联合创始人、总经理。"},
+    {"source": "大疆创新", "source_type": "organization", "target": "香港科技大学", "target_type": "organization", "relation": "产学研合作", "category": "合作", "confidence": 0.75, "evidence": "大疆与香港科技大学在科研与人才培养上有长期合作。"},
+    {"source": "固高科技", "source_type": "organization", "target": "香港科技大学", "target_type": "organization", "relation": "产学研合作", "category": "合作", "confidence": 0.75, "evidence": "固高科技源自香港科技大学的科研成果转化，与学校保持产学研合作。"},
+    {"source": "松山湖机器人产业基地", "source_type": "organization", "target": "香港科技大学", "target_type": "organization", "relation": "孵化合作", "category": "合作", "confidence": 0.7, "evidence": "松山湖机器人产业基地与香港科技大学在创业孵化上合作。"},
+    {"source": "李泽湘", "source_type": "person", "target": "大疆创新", "target_type": "organization", "relation": "早期投资", "category": "资助", "confidence": 0.85, "evidence": "李泽湘是汪滔的导师，也是大疆创新的早期投资人。"},
+    {"source": "李泽湘", "source_type": "person", "target": "汪滔", "target_type": "person", "relation": "导师", "category": "师生", "confidence": 0.9, "evidence": "李泽湘是汪滔在香港科技大学的导师。"},
+    {"source": "李泽湘", "source_type": "person", "target": "石金博", "target_type": "person", "relation": "导师", "category": "师生", "confidence": 0.8, "evidence": "石金博是李泽湘的博士生。"},
+    {"source": "李泽湘", "source_type": "person", "target": "张峻彬", "target_type": "person", "relation": "导师", "category": "师生", "confidence": 0.8, "evidence": "张峻彬是李泽湘的学生，并获其孵化支持。"},
+    {"source": "李泽湘", "source_type": "person", "target": "高秉强", "target_type": "person", "relation": "同事", "category": "同事", "confidence": 0.85, "evidence": "李泽湘与高秉强同为香港科技大学教授。"},
+    {"source": "李泽湘", "source_type": "person", "target": "吴宏", "target_type": "person", "relation": "共同创办人", "category": "合作", "confidence": 0.85, "evidence": "李泽湘与吴宏共同创办固高科技。"},
+    {"source": "高秉强", "source_type": "person", "target": "吴宏", "target_type": "person", "relation": "共同创办人", "category": "合作", "confidence": 0.85, "evidence": "高秉强与吴宏共同创办固高科技。"},
+    {"source": "叶玉如", "source_type": "person", "target": "李泽湘", "target_type": "person", "relation": "同事", "category": "同事", "confidence": 0.8, "evidence": "叶玉如与李泽湘同为香港科技大学教授。"}
+  ]
+}

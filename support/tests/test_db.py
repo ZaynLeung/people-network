@@ -27,14 +27,22 @@ class SchemaTests(TempDBTestCase):
                 "SELECT name FROM sqlite_master WHERE type='table'"
             ).fetchall()
         }
-        for name in ("meta", "materials", "persons", "person_aliases", "relations"):
+        for name in (
+            "meta",
+            "materials",
+            "persons",
+            "person_aliases",
+            "organizations",
+            "organization_aliases",
+            "relations",
+        ):
             self.assertIn(name, tables)
         # 第二次 init 不新建
         self.assertFalse(db.init_db(conn))
         version = conn.execute(
             "SELECT value FROM meta WHERE key='schema_version'"
         ).fetchone()[0]
-        self.assertEqual(version, "1")
+        self.assertEqual(version, "2")
         self.assertIsNotNone(
             conn.execute("SELECT value FROM meta WHERE key='created_at'").fetchone()
         )
@@ -44,11 +52,11 @@ class SchemaTests(TempDBTestCase):
         self.assertEqual(len(db.all_persons(self.conn)), 1)
         self.assertTrue(db.init_db(self.conn, force=True))
         self.assertEqual(len(db.all_persons(self.conn)), 0)
-        # 外键仍然开启
+        # 外键仍然开启（person_aliases -> persons）
         with self.assertRaises(sqlite3.IntegrityError):
             self.conn.execute(
-                "INSERT INTO relations(source_id, target_id, relation, created_at, updated_at) "
-                "VALUES(999, 1000, 'x', 'now', 'now')"
+                "INSERT INTO person_aliases(alias, person_id, display) "
+                "VALUES('x', 999, 'x')"
             )
 
     def test_connect_creates_parent_directory(self) -> None:
@@ -271,12 +279,15 @@ class StatsSearchPathTests(TempDBTestCase, IngestFixtureMixin):
         self.ingest_sample()
         stats = db.get_stats(self.conn)
         self.assertEqual(stats["persons"], 15)
+        self.assertEqual(stats["organizations"], 0)
         self.assertEqual(stats["relations"], 24)
         self.assertEqual(stats["materials"], 1)
         self.assertEqual(sum(stats["categories"].values()), 24)
         self.assertEqual(stats["categories"]["同事"], 6)
+        self.assertEqual(stats["relation_types"], {"person->person": 24})
         self.assertGreaterEqual(len(stats["top_connected"]), 1)
         top = stats["top_connected"][0]
+        self.assertEqual(top["type"], "person")
         self.assertEqual(top["name"], "叶文洁")
         self.assertEqual(top["degree"], 6)
         self.assertLessEqual(len(stats["top_connected"]), 10)
@@ -285,8 +296,18 @@ class StatsSearchPathTests(TempDBTestCase, IngestFixtureMixin):
         conn = db.connect(os.path.join(self.tmpdir, "empty.db"))
         self.addCleanup(conn.close)
         stats = db.get_stats(conn)
-        self.assertEqual(stats, {"persons": 0, "relations": 0, "materials": 0,
-                                 "categories": {}, "top_connected": []})
+        self.assertEqual(
+            stats,
+            {
+                "persons": 0,
+                "organizations": 0,
+                "relations": 0,
+                "materials": 0,
+                "categories": {},
+                "relation_types": {},
+                "top_connected": [],
+            },
+        )
 
     def test_search_by_name_alias_notes(self) -> None:
         db.upsert_person(self.conn, person("叶文洁", aliases=["叶教授"], notes="红岸基地"))
@@ -327,9 +348,16 @@ class StatsSearchPathTests(TempDBTestCase, IngestFixtureMixin):
         assert result is not None
         self.assertTrue(result["found"])
         self.assertEqual(result["length"], 2)
-        self.assertEqual([step["person"] for step in result["path"]], ["A", "B", "C"])
-        self.assertEqual([step["relation"] for step in result["path"]], ["", "朋友", "同事"])
-        self.assertEqual([step["direction"] for step in result["path"]], ["", "->", "->"])
+        self.assertEqual([step["to"] for step in result["path"]], ["A", "B", "C"])
+        self.assertEqual(
+            [step["relation"] for step in result["path"]], ["", "朋友", "同事"]
+        )
+        self.assertEqual(
+            [step["direction"] for step in result["path"]], ["", "->", "->"]
+        )
+        self.assertEqual(
+            [step["to_type"] for step in result["path"]], ["person", "person", "person"]
+        )
 
         reverse = db.shortest_path(self.conn, "C", "A")
         assert reverse is not None
@@ -369,16 +397,30 @@ class StatsSearchPathTests(TempDBTestCase, IngestFixtureMixin):
 
 
 class ExportDataTests(TempDBTestCase, IngestFixtureMixin):
+    def test_v1_category_cooperation_links_stay_directed(self) -> None:
+        """v1 三体库：category=合作 的 5 条人物关系仍是有向（symmetric=false）。"""
+        self.ingest_sample()
+        chart = export.build_chart_data(self.conn)
+        cooperation = [
+            link for link in chart["links"] if link["category"] == "合作"
+        ]
+        self.assertEqual(len(cooperation), 5)
+        for link in cooperation:
+            self.assertFalse(link["symmetric"], link["relation"])
+        relation_texts = {link["relation"] for link in cooperation}
+        self.assertEqual(relation_texts, {"保护", "邀请", "追随", "利用"})
+
     def test_build_chart_data_shape(self) -> None:
         self.ingest_sample()
         chart = export.build_chart_data(self.conn)
         self.assertEqual(len(chart["nodes"]), 15)
         self.assertEqual(len(chart["links"]), 24)
-        # 必填字段
+        # 必填字段（v2 增加 type）
         for node in chart["nodes"]:
-            for key in ("id", "role_id", "name", "avatar", "group", "tags"):
+            for key in ("id", "role_id", "type", "name", "avatar", "group", "tags"):
                 self.assertIn(key, node)
             self.assertEqual(node["role_id"], node["id"])
+            self.assertEqual(node["type"], "person")
         # 可选字段（Lead 裁决）
         for node in chart["nodes"]:
             for key in ("gender", "aliases", "notes"):
@@ -386,10 +428,21 @@ class ExportDataTests(TempDBTestCase, IngestFixtureMixin):
         ids = [node["id"] for node in chart["nodes"]]
         self.assertEqual(ids, sorted(ids))
         for link in chart["links"]:
-            for key in ("source", "target", "relation", "category", "color"):
+            for key in (
+                "source",
+                "target",
+                "relation",
+                "category",
+                "color",
+                "source_type",
+                "target_type",
+                "symmetric",
+            ):
                 self.assertIn(key, link)
             self.assertIn("evidence", link)
             self.assertIn("confidence", link)
+            self.assertEqual(link["source_type"], "person")
+            self.assertEqual(link["target_type"], "person")
             self.assertTrue(0 <= link["source"] < len(chart["nodes"]))
             self.assertTrue(0 <= link["target"] < len(chart["nodes"]))
 
@@ -461,9 +514,25 @@ class ExportDataTests(TempDBTestCase, IngestFixtureMixin):
                 "恋人": "d64f8a",
                 "敌对": "c0392b",
                 "合作": "2a9d8f",
+                "包含": "e9c46a",
+                "成员": "0b7285",
+                "领导": "f4a261",
+                "资助": "5c6b73",
                 "其他": "8d99ae",
             },
         )
+        self.assertEqual(
+            export.SYMMETRIC_RELATIONS,
+            {"合作", "产学研合作", "孵化合作", "联合", "伙伴", "战略合作"},
+        )
+        self.assertTrue(export.is_symmetric("合作"))
+        self.assertTrue(export.is_symmetric("产学研合作"))
+        self.assertFalse(export.is_symmetric("包含"))
+        # category=合作 但 relation 是人物间有向关系时不对称
+        self.assertFalse(export.is_symmetric("保护"))
+        self.assertFalse(export.is_symmetric("邀请"))
+        self.assertFalse(export.is_symmetric("追随"))
+        self.assertFalse(export.is_symmetric("利用"))
 
 
 if __name__ == "__main__":

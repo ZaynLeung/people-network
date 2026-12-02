@@ -67,10 +67,13 @@ class ValidateErrorCodeTests(TempDBTestCase):
 
     def test_e001_version(self) -> None:
         data = extraction([person("甲")], [])
-        data["version"] = 2
+        data["version"] = 3
         self.assert_has_code(self.errors_of(data), "E001")
         data["version"] = "1"
         self.assert_has_code(self.errors_of(data), "E001")
+        # v2 是合法版本
+        data["version"] = 2
+        self.assertNotIn("E001", " ".join(self.errors_of(data)))
 
     def test_e010_persons(self) -> None:
         self.assert_has_code(self.errors_of({"version": 1, "persons": []}), "E010")

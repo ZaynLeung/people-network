@@ -18,13 +18,18 @@
         </div>
       </div>
       <div class="tools">
+        <div class="type-filter" id="type-filter" role="group" aria-label="实体类型过滤" hidden>
+          <button class="type-btn" data-type="all" type="button" aria-pressed="true">全部</button>
+          <button class="type-btn" data-type="person" type="button" aria-pressed="false">人物</button>
+          <button class="type-btn" data-type="organization" type="button" aria-pressed="false">组织</button>
+        </div>
         <label class="search" id="search-wrap" for="search">
           <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
             <path d="M15.5 15.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
           </svg>
           <input id="search" type="search" autocomplete="off" spellcheck="false"
-                 placeholder="搜索姓名 / 标签" aria-label="搜索人物">
+                 placeholder="搜索姓名 / 组织 / 标签" aria-label="搜索人物或组织">
           <span id="search-count" class="search-count" aria-live="polite"></span>
         </label>
         <button id="reset" class="btn" type="button" title="重新适配视图（也可双击空白处）">重置视图</button>
@@ -32,10 +37,10 @@
     </header>
 
     <main class="stage" id="stage">
-      <svg id="graph" class="graph" role="img" aria-label="人物关系网络图"></svg>
+      <svg id="graph" class="graph" role="img" aria-label="人物与组织关系网络图"></svg>
 
       <div class="stat" id="stat" hidden></div>
-      <div class="legend" id="legend" aria-label="关系类别图例" hidden></div>
+      <div class="legend" id="legend" aria-label="图例：实体类型与关系类别" hidden></div>
 
       <aside class="detail" id="detail" aria-label="详情面板" hidden>
         <button class="detail-close" id="detail-close" type="button" aria-label="关闭详情">×</button>
@@ -44,9 +49,9 @@
 
       <div class="empty" id="empty" hidden>
         <div class="empty-card">
-          <h2>数据库里还没有人物</h2>
-          <p>先运行 ingest 导入人物关系，再重新渲染或刷新本页：</p>
-          <code>.venv\Scripts\python.exe -m people_network ingest --input support\examples\three_body_network.json</code>
+          <h2>数据库里还没有人物或组织</h2>
+          <p>先运行 ingest 导入数据，再重新渲染或刷新本页：</p>
+          <code>.venv\Scripts\python.exe -m people_network ingest --input support\examples\hkust_li_network.json</code>
           <p class="empty-tip">如果你看到的是模板占位符，请用 <code>python -m people_network render</code> 生成 web/&lt;主题&gt;/index.html。</p>
         </div>
       </div>

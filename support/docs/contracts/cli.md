@@ -1,4 +1,4 @@
-# CLI 与 Python 接口契约（v1）
+# CLI 与 Python 接口契约（v2）
 
 ## 0. 运行约定
 
@@ -14,15 +14,21 @@
 
 | 命令 | 作用 | 主要参数 | 成功输出要点 |
 | --- | --- | --- | --- |
-| `init` | 建库并建表 | `--db`、`--force` | `{"ok":true,"db":...,"created":true/false}` |
+| `init` | 建库/建表/自动迁移 v1→v2 | `--db`、`--force` | `{"ok":true,"db":...,"created":true/false,"schema_version":2}` |
 | `ingest` | 把抽取 JSON 入库（校验→去重→写库） | `--input FILE`、`--db`、`--dry-run`、`--fuzzy` | 见 §2.1 |
-| `validate` | 只校验不写库 | `--input FILE`、`--db`、`--fuzzy` | `{"ok":true,"errors":[],"warnings":[],"counts":{"persons":N,"relations":N}}` |
+| `validate` | 只校验不写库 | `--input FILE`、`--db`、`--fuzzy` | `{"ok":true,"errors":[],"warnings":[],"counts":{"persons":N,"organizations":N,"relations":N}}` |
 | `export` | 导出可视化 JSON | `--out FILE`、`--db` | `{"ok":true,"out":...,"nodes":N,"links":N}` |
 | `render` | 从库生成静态可视化站点 | `--db`、`--out-dir`（默认 `web/people-network`）、`--title` | `{"ok":true,"out_dir":...,"index":...,"nodes":N,"links":N,"file_url":...}` |
 | `serve` | 渲染并起本地 HTTP 服务（阻塞） | `--db`、`--out-dir`、`--host 127.0.0.1`、`--port 8765`、`--no-browser`、`--no-render` | 先打印 `Serving at http://127.0.0.1:8765/`，直到 Ctrl+C |
-| `stats` | 网络统计 | `--db` | `{"ok":true,"persons":N,"relations":N,"materials":N,"categories":{...},"top_connected":[{"name":...","degree":N}]}` |
-| `search` | 按姓名/别名/备注搜索 | `--query Q`、`--db`、`--limit 20` | `{"ok":true,"query":...,"results":[...]}` |
-| `path` | 两人最短关系路径 | `--from A`、`--to B`、`--db`、`--max-depth 6` | `{"ok":true,"found":true,"length":N,"path":[{"person":...,"relation":...,"direction":"->"}]}` |
+| `stats` | 网络统计 | `--db` | `{"ok":true,"persons":N,"organizations":N,"relations":N,"materials":N,"categories":{...},"relation_types":{...},"top_connected":[{"type":...","name":...","degree":N}]}` |
+| `search` | 按名称/别名/备注搜索人物与组织 | `--query Q`、`--type person\|organization\|all`、`--db`、`--limit 20` | `{"ok":true,"query":...,"type":...,"results":[{"type":...,...}]}` |
+| `path` | 两人/组织/跨实体最短关系路径 | `--from A`、`--to B`、`--db`、`--max-depth 6` | `{"ok":true,"found":true,"length":N,"path":[{"from":...,"from_type":...,"relation":...,"to":...,"to_type":...,"direction":"->"}]}` |
+| `orgs` | 列出组织 | `--type ORG_TYPE`、`--db` | `{"ok":true,"organizations":[{"id","name","org_type","tags","notes","member_count","child_count"}]}` |
+| `members` | 查组织成员（`member_of` 反向） | `--org NAME`、`--include-sub`、`--db` | `{"ok":true,"org":{...},"members":[{"person":...,"relation":...,"category":...,"confidence":...}],"sub_orgs":[...]}` |
+| `org-tree` | 组织层级树（`包含`） | `--root NAME`、`--max-depth 3`、`--db` | `{"ok":true,"root":...,"tree":{"name","org_type","children":[...]}}` |
+| `person-orgs` | 某人物所属/领导的组织 | `--person NAME`、`--db` | `{"ok":true,"person":...,"memberships":[...],"leads":[...]}` |
+
+> 上表「成功输出要点」非穷举：实现可附加字段（如 `aliases`、`evidence`、`org_id`、`org_type` 等），调用方应忽略未知字段，只依赖契约列出的字段。
 
 ### 2.1 `ingest` / `validate` 输出
 
@@ -31,73 +37,70 @@
   "ok": true,
   "db": "web-databases/people_network.db",
   "dry_run": false,
+  "schema_version": 2,
   "material_id": 1,
-  "persons_created": 12,
-  "persons_merged": 3,
-  "relations_created": 22,
-  "relations_skipped": 2,
-  "warnings": ["W003: 关系已存在，跳过 叶文洁->杨冬 母亲"],
+  "persons_created": 8,
+  "persons_merged": 0,
+  "organizations_created": 7,
+  "organizations_merged": 0,
+  "relations_created": 26,
+  "relations_skipped": 0,
+  "warnings": ["W011: 对称关系反向重复，跳过 ..."],
   "errors": []
 }
 ```
 
 校验失败时 `ok=false`、`errors` 为 `"E011: persons[2].name 不能为空"` 形式，退出码 2，不写库。
 
-## 3. Python 模块接口（供 viz / 测试 / 后续扩展）
+## 3. Python 模块接口
 
 包根：`people_network/`（无 src 布局，无需安装即可 `-m people_network`）。
 
 ```python
-# people_network/db.py  —— 只依赖 db.py 的公开函数
+# people_network/db.py
 PROJECT_ROOT: Path            # = Path(__file__).resolve().parent.parent
 DEFAULT_DB: Path              # = PROJECT_ROOT / "web-databases" / "people_network.db"
+ENTITY_TYPES = ("person", "organization")
+ORG_TYPES = ("company","school","government","lab","department","team","incubator","other")
+SCHEMA_VERSION = 2
 
-def connect(db_path: str | Path | None = None) -> sqlite3.Connection
-    # row_factory=sqlite3.Row；执行 PRAGMA foreign_keys=ON；父目录不存在时创建
-
-def init_db(conn: sqlite3.Connection, *, force: bool = False) -> bool
-    # 执行 support/schema.sql；返回是否新建
-
-def normalize_name(value: str) -> str
-def find_person(conn, name_or_alias: str) -> sqlite3.Row | None
-def upsert_person(conn, payload: dict) -> tuple[int, bool]        # (person_id, created)
-def upsert_relation(conn, payload: dict) -> tuple[int, bool]      # (relation_id, created)
-def insert_material(conn, payload: dict) -> int
+def connect(db_path=None) -> sqlite3.Connection
+def init_db(conn, *, force: bool = False) -> bool          # 含 v1→v2 自动迁移
+def normalize_name(value) -> str
+def find_person(conn, name_or_alias) -> sqlite3.Row | None
+def find_org(conn, name_or_alias) -> sqlite3.Row | None
+def resolve_entity(conn, name, entity_type=None) -> tuple[str, sqlite3.Row] | None
+def upsert_person(conn, payload) -> tuple[int, bool]
+def upsert_organization(conn, payload) -> tuple[int, bool]
+def upsert_relation(conn, payload) -> tuple[int, bool]     # payload 含 source_type/target_type
+def insert_material(conn, payload) -> int
 def get_stats(conn) -> dict
-def search_persons(conn, query: str, limit: int = 20) -> list[dict]
-def shortest_path(conn, a: str, b: str, max_depth: int = 6) -> dict | None
+def search_entities(conn, query, entity_type="all", limit=20) -> list[dict]
+def shortest_path(conn, a, b, max_depth=6) -> dict | None  # 跨实体
+def org_members(conn, org_name, include_sub=False) -> dict
+def org_tree(conn, root_name, max_depth=3) -> dict | None
+def person_orgs(conn, person_name) -> dict | None
 
 # people_network/ingest.py
-def load_extraction(path: str | Path) -> dict
-def validate_extraction(conn, data: dict, *, fuzzy: bool = False) -> tuple[list[str], list[str]]  # errors, warnings
-def ingest(conn, data: dict, *, dry_run: bool = False, fuzzy: bool = False) -> dict
+def load_extraction(path) -> dict
+def validate_extraction(conn, data, *, fuzzy=False) -> tuple[list[str], list[str]]
+def ingest(conn, data, *, dry_run=False, fuzzy=False) -> dict
 
 # people_network/export.py
-CATEGORY_COLORS: dict[str, str]          # 见 data-model.md §5
-def build_chart_data(conn) -> dict       # {"nodes": [...], "links": [...]}，见 data-model.md §6
+CATEGORY_COLORS, SYMMETRIC_RELATIONS      # 对称关系按 relation 文本判定
+def build_chart_data(conn) -> dict       # v2 格式见 data-model.md §9
 
-# people_network/render.py
-def render_site(conn, project_root: Path, out_dir: Path, title: str = "人际网") -> dict
-    # 读取 people_network/viz/ 模板 -> 写 out_dir/index.html + data.json + 样式/脚本/vendor/img
-    # 返回 {"out_dir": str, "index": str, "nodes": int, "links": int, "file_url": str}
-
-# people_network/serve.py
-def serve_site(project_root: Path, out_dir: Path, host: str = "127.0.0.1",
-               port: int = 8765, open_browser: bool = True) -> None
-    # ThreadingHTTPServer 提供 out_dir；打印 URL；阻塞至 Ctrl+C
-
-# people_network/cli.py
-def main(argv: list[str] | None = None) -> int
+# people_network/render.py / serve.py / cli.py：签名不变
 ```
 
-`cli.py` 中 `render`/`serve` 命令必须**函数内延迟 import** `render`/`serve`，保证并行开发时其余命令先可用。
+`cli.py` 中 `render`/`serve` 命令必须**函数内延迟 import** `render`/`serve`。
 
 ## 4. 错误码（`validate`/`ingest`）
 
 | code | 含义 |
 | --- | --- |
-| E001 | `version` 不是 1 |
-| E010 | `persons` 不是非空数组 |
+| E001 | `version` 不是 1 或 2 |
+| E010 | `persons` 不是数组 / v2 下 persons 与 organizations 同时为空 |
 | E011 | `persons[i].name` 为空/超长 |
 | E012 | `persons[i].aliases` 不是字符串数组 |
 | E020 | `relations` 不是数组 |
@@ -105,11 +108,20 @@ def main(argv: list[str] | None = None) -> int
 | E022 | `relations[i]` 的 source/target 在批次与数据库中都找不到 |
 | E023 | `relations[i].relation` 为空/超长 |
 | E024 | `confidence` 不在 `(0, 1]` |
+| E030 | `organizations` 不是数组 |
+| E031 | `organizations[i].name` 为空/超长 |
+| E032 | `organizations[i].aliases` 不是字符串数组 |
+| E033 | 实体类型无法判定或与显式 `*_type` 冲突 |
+| E034 | `包含` 关系成环 |
+| E035 | 关系自环（source 与 target 是同一实体） |
 | E000 | 输入文件不存在或不可读（实现补充码） |
 | E900 | 运行时/服务错误，如 `serve` 目标目录不存在（实现补充码） |
-| W001 | 未提供 `material.content`（建议保留原文） |
-| W002 | 别名已被其他人物占用，未覆盖 |
+| W001 | 未提供 `material.content` |
+| W002 | 别名已被其他实体占用，未覆盖 |
 | W003 | 关系重复，已跳过 |
 | W004 | 未知 category，按「其他」处理 |
 | W005 | gender 不在 `男/女/其他` |
 | W006 | `--fuzzy` 发现疑似同一人物（不自动合并） |
+| W010 | 未知 org_type，按 `other` 处理 |
+| W011 | 对称关系（relation 文本属于 `SYMMETRIC_RELATIONS`）反向重复，跳过 |
+| W012 | 关系方向与 category 约定不符（如 `包含` 用于人物） |

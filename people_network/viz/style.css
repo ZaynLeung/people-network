@@ -629,3 +629,81 @@ body {
 }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ================================================================== */
+/* v2：实体类型过滤 + 组织方框节点 + 组织详情                           */
+/* ================================================================== */
+
+/* ---------- 工具栏：类型过滤 ---------- */
+
+.type-filter {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg-soft);
+}
+
+.type-btn {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.type-btn:hover { background: #f1eee8; color: var(--ink); }
+.type-btn.active { background: var(--ink); color: #fff; }
+.type-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ---------- 组织节点（圆角方框） ---------- */
+
+.node .org-rect {
+  transition: stroke-width 0.15s ease, fill-opacity 0.15s ease;
+}
+
+.node:hover .org-rect {
+  stroke-width: 2.4;
+  fill-opacity: 0.18;
+}
+
+.node.selected .org-rect {
+  stroke-width: 3;
+  fill-opacity: 0.22;
+}
+
+.node .org-glyph-text,
+.node .org-name,
+.node .org-badge-text {
+  user-select: none;
+  pointer-events: none;
+}
+
+.node .org-name { font-weight: 600; }
+
+/* ---------- 图例：实体类型 ---------- */
+
+.legend-type-item .legend-swatch { border-radius: 50%; }
+.legend-type-item .legend-swatch-org { border-radius: 3px; }
+.legend .legend-title ~ .legend-title { margin-top: 7px; }
+
+/* ---------- 详情：组织类型徽标 ---------- */
+
+.chip-org {
+  background: #f3ebf8;
+  color: #7b4fa8;
+}
+
+/* ---------- 响应式补充 ---------- */
+
+@media (max-width: 720px) {
+  .type-filter { order: -1; }
+  .type-btn { padding: 5px 9px; font-size: 12px; }
+}
