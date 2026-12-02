@@ -1,88 +1,218 @@
 {
-  "version": 1,
+  "version": 2,
   "material": {
-    "title": "三体人物关系抽取示例（片段）",
-    "source": "support/examples/three_body_story.md",
-    "content": "叶文洁是红岸基地的天体物理学家，也是杨冬的母亲。杨冬因物理学不存在而自杀，她的未婚夫是理论物理学家丁仪。纳米材料学家汪淼被卷入三体危机，老刑警史强负责保护他。叶文洁向汪淼讲述了红岸往事。"
+    "title": "港科大与李泽湘生态抽取示例（片段）",
+    "source": "support/examples/hkust_li_material.md",
+    "content": "香港科技大学设有工学院，工学院下设电子及计算机工程学系。李泽湘与高秉强都是电子及计算机工程学系的教授。汪滔毕业于香港科技大学，是李泽湘的学生；他创办了大疆创新并担任 CEO。李泽湘是汪滔的导师，也是大疆创新的早期投资人。大疆创新与香港科技大学在科研和人才培养上有长期合作。高秉强与吴宏都是固高科技的联合创始人，高秉强任联合创始人、吴宏任总经理；固高科技源自香港科技大学的科研成果转化，与学校保持产学研合作。"
   },
   "persons": [
     {
-      "name": "叶文洁",
-      "aliases": ["叶教授", "叶老师"],
-      "gender": "女",
+      "name": "李泽湘",
+      "aliases": ["李教授"],
+      "gender": "男",
       "avatar": "",
-      "tags": ["天体物理学家", "红岸基地", "ETO"],
-      "notes": "红岸基地研究员，向宇宙发出第一条信息；ETO 精神领袖。"
+      "tags": ["教授", "创业者"],
+      "notes": "电子及计算机工程学系教授，大疆创新早期投资人。"
     },
     {
-      "name": "杨冬",
+      "name": "汪滔",
+      "aliases": ["Frank Wang"],
+      "gender": "男",
+      "avatar": "",
+      "tags": ["大疆创始人"],
+      "notes": "香港科技大学校友，大疆创新创始人兼 CEO。"
+    },
+    {
+      "name": "高秉强",
+      "aliases": ["高教授"],
+      "gender": "男",
+      "avatar": "",
+      "tags": ["教授", "固高联合创始人"],
+      "notes": "电子及计算机工程学系教授，固高科技联合创始人。"
+    },
+    {
+      "name": "吴宏",
       "aliases": [],
-      "gender": "女",
-      "avatar": "",
-      "tags": ["理论物理学家"],
-      "notes": "叶文洁之女，因物理学不存在而自杀。"
-    },
-    {
-      "name": "丁仪",
-      "aliases": ["丁教授"],
       "gender": "男",
       "avatar": "",
-      "tags": ["理论物理学家"],
-      "notes": "杨冬的未婚夫，球状闪电研究者。"
+      "tags": ["固高科技"],
+      "notes": "固高科技联合创始人、总经理。"
+    }
+  ],
+  "organizations": [
+    {
+      "name": "香港科技大学",
+      "aliases": ["港科大", "HKUST"],
+      "org_type": "school",
+      "avatar": "",
+      "tags": ["高校", "香港"],
+      "notes": "香港的研究型大学。"
     },
     {
-      "name": "汪淼",
-      "aliases": ["汪教授"],
-      "gender": "男",
+      "name": "香港科技大学工学院",
+      "aliases": ["工学院"],
+      "org_type": "department",
       "avatar": "",
-      "tags": ["纳米材料学家", "科学边界"],
-      "notes": "纳米材料专家，被卷入三体危机。"
+      "tags": ["学院"],
+      "notes": "香港科技大学下属工学院。"
     },
     {
-      "name": "史强",
-      "aliases": ["大史"],
-      "gender": "男",
+      "name": "电子及计算机工程学系",
+      "aliases": ["ECE"],
+      "org_type": "department",
       "avatar": "",
-      "tags": ["警察", "反恐"],
-      "notes": "经验丰富的老刑警，汪淼的保护者。"
+      "tags": ["院系"],
+      "notes": "工学院下属学系。"
+    },
+    {
+      "name": "大疆创新",
+      "aliases": ["DJI", "大疆"],
+      "org_type": "company",
+      "avatar": "",
+      "tags": ["无人机", "科技公司"],
+      "notes": "汪滔创办的无人机公司。"
+    },
+    {
+      "name": "固高科技",
+      "aliases": ["固高"],
+      "org_type": "company",
+      "avatar": "",
+      "tags": ["自动化", "科技公司"],
+      "notes": "由李泽湘、高秉强、吴宏联合创办的自动化科技公司。"
     }
   ],
   "relations": [
     {
-      "source": "叶文洁",
-      "target": "杨冬",
-      "relation": "母亲",
-      "category": "亲属",
+      "source": "香港科技大学",
+      "source_type": "organization",
+      "target": "香港科技大学工学院",
+      "target_type": "organization",
+      "relation": "包含",
+      "category": "包含",
       "color": "",
       "confidence": 0.95,
-      "evidence": "叶文洁是红岸基地的天体物理学家，也是杨冬的母亲。"
+      "evidence": "香港科技大学设有工学院"
     },
     {
-      "source": "丁仪",
-      "target": "杨冬",
-      "relation": "未婚夫",
-      "category": "恋人",
+      "source": "香港科技大学工学院",
+      "source_type": "organization",
+      "target": "电子及计算机工程学系",
+      "target_type": "organization",
+      "relation": "包含",
+      "category": "包含",
+      "color": "",
+      "confidence": 0.95,
+      "evidence": "工学院下设电子及计算机工程学系"
+    },
+    {
+      "source": "李泽湘",
+      "source_type": "person",
+      "target": "电子及计算机工程学系",
+      "target_type": "organization",
+      "relation": "隶属",
+      "category": "成员",
+      "color": "",
+      "confidence": 0.95,
+      "evidence": "李泽湘与高秉强都是电子及计算机工程学系的教授"
+    },
+    {
+      "source": "高秉强",
+      "source_type": "person",
+      "target": "电子及计算机工程学系",
+      "target_type": "organization",
+      "relation": "隶属",
+      "category": "成员",
       "color": "",
       "confidence": 0.9,
-      "evidence": "杨冬因物理学不存在而自杀，她的未婚夫是理论物理学家丁仪。"
+      "evidence": "李泽湘与高秉强都是电子及计算机工程学系的教授"
     },
     {
-      "source": "史强",
-      "target": "汪淼",
-      "relation": "保护",
+      "source": "汪滔",
+      "source_type": "person",
+      "target": "香港科技大学",
+      "target_type": "organization",
+      "relation": "校友",
+      "category": "成员",
+      "color": "",
+      "confidence": 0.9,
+      "evidence": "汪滔毕业于香港科技大学"
+    },
+    {
+      "source": "汪滔",
+      "source_type": "person",
+      "target": "大疆创新",
+      "target_type": "organization",
+      "relation": "创始人",
+      "category": "领导",
+      "color": "",
+      "confidence": 0.95,
+      "evidence": "他创办了大疆创新并担任 CEO"
+    },
+    {
+      "source": "李泽湘",
+      "source_type": "person",
+      "target": "大疆创新",
+      "target_type": "organization",
+      "relation": "早期投资",
+      "category": "资助",
+      "color": "",
+      "confidence": 0.85,
+      "evidence": "李泽湘是汪滔的导师，也是大疆创新的早期投资人"
+    },
+    {
+      "source": "高秉强",
+      "source_type": "person",
+      "target": "固高科技",
+      "target_type": "organization",
+      "relation": "联合创始人",
+      "category": "领导",
+      "color": "",
+      "confidence": 0.9,
+      "evidence": "高秉强与吴宏都是固高科技的联合创始人"
+    },
+    {
+      "source": "吴宏",
+      "source_type": "person",
+      "target": "固高科技",
+      "target_type": "organization",
+      "relation": "总经理",
+      "category": "领导",
+      "color": "",
+      "confidence": 0.9,
+      "evidence": "吴宏任总经理"
+    },
+    {
+      "source": "大疆创新",
+      "source_type": "organization",
+      "target": "香港科技大学",
+      "target_type": "organization",
+      "relation": "产学研合作",
       "category": "合作",
       "color": "",
-      "confidence": 0.9,
-      "evidence": "纳米材料学家汪淼被卷入三体危机，老刑警史强负责保护他。"
+      "confidence": 0.75,
+      "evidence": "大疆创新与香港科技大学在科研和人才培养上有长期合作"
     },
     {
-      "source": "叶文洁",
-      "target": "汪淼",
-      "relation": "引导",
-      "category": "其他",
+      "source": "固高科技",
+      "source_type": "organization",
+      "target": "香港科技大学",
+      "target_type": "organization",
+      "relation": "产学研合作",
+      "category": "合作",
       "color": "",
-      "confidence": 0.8,
-      "evidence": "叶文洁向汪淼讲述了红岸往事。"
+      "confidence": 0.75,
+      "evidence": "固高科技源自香港科技大学的科研成果转化，与学校保持产学研合作"
+    },
+    {
+      "source": "李泽湘",
+      "source_type": "person",
+      "target": "汪滔",
+      "target_type": "person",
+      "relation": "导师",
+      "category": "师生",
+      "color": "",
+      "confidence": 0.9,
+      "evidence": "李泽湘是汪滔的导师"
     }
   ]
 }

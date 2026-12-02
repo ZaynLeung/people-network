@@ -3,10 +3,26 @@
 __pycache__/
 *.py[cod]
 
-# 网络主体数据库（运行时数据，不入库）
-web-databases/*.db
-web-databases/*.db-wal
-web-databases/*.db-shm
+# 数据文件夹（运行时数据，不提交 / 不同步）
+web-databases/
+data/
+
+# 大文件（预览截图、压缩包、媒体、模型等，不入库）
+support/docs/assets/
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.mp4
+*.mov
+*.psd
+*.blend
+*.blend1
+*.pth
+*.onnx
+*.glb
+*.fbx
 
 # 可视化站点产物（由 python -m people_network render 生成）
 web/
